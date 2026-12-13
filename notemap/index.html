@@ -38,10 +38,10 @@ i[data-i]{font-style:normal;display:grid;place-items:center}
 .pair .cbtn:first-child{border-radius:20px 8px 8px 20px}
 .pair .cbtn:last-child{border-radius:8px 20px 20px 8px}
 #shell{position:relative;max-width:860px;margin:calc(env(safe-area-inset-top) + 68px) auto 0;background:var(--sheet);border-radius:26px 26px 0 0;min-height:calc(100dvh - env(safe-area-inset-top) - 68px)}
-body.reading #topbar,body.reading #bnav{display:none}
+body.reading #topbar{display:none}
 body.reading #shell{margin-top:0;border-radius:0;min-height:100dvh}
 .pad{padding:18px 16px calc(140px + env(safe-area-inset-bottom))}
-body.reading .pad{padding:calc(14px + env(safe-area-inset-top)) 16px 60px}
+body.reading .pad{padding:calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
 .vt{font-size:22px;font-weight:600;margin-bottom:12px;letter-spacing:-.01em}
 #home{display:flex;flex-direction:column;min-height:calc(100dvh - env(safe-area-inset-top) - 68px)}
 .greet{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 20px 150px;text-align:center}
@@ -51,7 +51,7 @@ body.reading .pad{padding:calc(14px + env(safe-area-inset-top)) 16px 60px}
 #bnav{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:860px;display:flex;background:var(--sheet);padding:6px 10% calc(env(safe-area-inset-bottom) + 6px)}
 .nb{flex:1;display:grid;place-items:center;border:0;background:none;color:var(--nbc);cursor:pointer;height:58px}
 .nb span{width:62px;height:40px;border-radius:20px;display:grid;place-items:center;transition:background .22s,transform .16s}
-.nb.on span{background:var(--s2);color:var(--tx)}
+.nb.on span{background:var(--s3);color:var(--tx)}
 .nb:active span{transform:scale(.93)}
 #composer{position:fixed;z-index:26;left:50%;transform:translateX(-50%);width:calc(100% - 30px);max-width:830px;bottom:calc(env(safe-area-inset-bottom) + 82px);background:var(--sheet);border:1px solid var(--bd2);border-radius:30px;padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
 #composer input{flex:1;min-width:0;width:auto;border:0;background:none;outline:0;padding:8px 4px;font-size:16px;border-radius:0}
@@ -228,7 +228,7 @@ input:focus,textarea:focus{border-color:var(--ink)}
 .m img{max-width:200px;border-radius:10px;display:block;margin-bottom:6px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
 .chips button{flex:none;background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
-.composer{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:8px;display:flex;gap:8px;align-items:flex-end}
+.composer{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:8px;display:flex;gap:8px;align-items:flex-end}
 .composer textarea{border:0;background:transparent;padding:9px 8px;resize:none;max-height:120px;flex:1}
 .composer .ic{background:var(--s2);border:1px solid var(--bd);border-radius:12px;width:42px;height:42px;cursor:pointer;flex:none}
 .composer .snd{width:42px;height:42px;padding:0;border-radius:12px;flex:none}
@@ -538,7 +538,9 @@ S.ykey=store.get('nm_ykey','');S.view='notes';S.nav='home';S.priv=false;S.rec=nu
 /* ---------- pdf themes ---------- */
 const THEMES=[{id:'classic',name:'Classic'},{id:'notebook',name:'Notebook'},{id:'color',name:'Study colors'},{id:'book',name:'Textbook'},{id:'graph',name:'Graph paper'}];
 S.theme=THEMES.some(t=>t.id===store.get('nm_theme','classic'))?store.get('nm_theme','classic'):'classic';
-function renderThemes(){
+const THEME_FONTS={classic:['16px Inter','700 16px Inter','16px "Noto Sans Devanagari"'],notebook:['16px Kalam','700 16px Kalam','700 40px Caveat'],color:['16px Poppins','600 16px Poppins','16px "Noto Sans Devanagari"'],book:['16px Merriweather','700 16px Merriweather','16px "Noto Serif Devanagari"'],graph:['16px "Patrick Hand"','16px Kalam','700 16px Kalam']};
+function themeFonts(id){return document.fonts?Promise.all((THEME_FONTS[id]||[]).map(f=>document.fonts.load(f,'Aa अआ').catch(()=>0))):Promise.resolve()}
+function renderThemes(){themeFonts(S.theme);
   $('#themes').innerHTML=THEMES.map(t=>`<button class="thb${t.id===S.theme?' on':''}" data-th="${t.id}"><i class="sw sw-${t.id}">Aa</i>${t.name}</button>`).join('');
   $('#paper').className='paper doc md th-'+S.theme;$('#printArea').className='doc md th-'+S.theme}
 
@@ -576,7 +578,7 @@ function show(v){
   $('#reader').hidden=v!=='reader';
   document.body.classList.toggle('reading',v==='reader');
   if(v!=='reader')S.nav=v;
-  $$('#bnav .nb').forEach(b=>b.classList.toggle('on',b.dataset.n===v));
+  $$('#bnav .nb').forEach(b=>b.classList.toggle('on',b.dataset.n===(v==='reader'?S.nav:v)));
   $('#composer').hidden=v!=='home';
   closeUI();
   if(v==='library')renderLists();
@@ -802,7 +804,18 @@ $('#status').onclick=e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(
   if(a==='text'){const hb=S.err.hb;S.err=null;S.mode='text';S.lang=hb.lang;renderHome();show('home');openTr();toast('Transcript paste karke dobara try karo');return}
   if(a==='retry'){const hb=S.err.hb;if(hb.src){hb.md='';runBuild(hb,[{role:'user',parts:hb.src}],NOTES_SYS(hb.lang))}else{S.err=null;renderStatus()}}};
 $('#themes').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;store.set('nm_theme',S.theme);renderThemes()};
-$('#dl').onclick=()=>{const hb=S.cur;if(!hb?.md)return toast('Notes abhi ready nahi hain');$('#printArea').innerHTML=md2html(hb.md);const t=document.title;document.title=(hb.title||'Notes').replace(/[\\/:*?"<>|]/g,'').slice(0,80);window.onafterprint=()=>{document.title=t};renderThemes();Promise.resolve(document.fonts&&document.fonts.ready).then(()=>setTimeout(()=>window.print(),80))};
+$('#dl').onclick=async()=>{
+  const hb=S.cur;if(!hb?.md)return toast('Notes abhi ready nahi hain');
+  const btn=$('#dl'),label='Download PDF';
+  btn.disabled=true;btn.textContent='PDF taiyaar ho raha hai…';
+  const done=()=>{btn.disabled=false;btn.textContent=label};
+  const pa=$('#printArea');pa.className='doc md th-'+S.theme;pa.innerHTML=md2html(hb.md);
+  const t=document.title;document.title=(hb.title||'Notes').replace(/[\\/:*?"<>|]/g,'').slice(0,80);
+  window.onafterprint=()=>{document.title=t;done()};
+  await Promise.race([themeFonts(S.theme),new Promise(r=>setTimeout(r,1200))]);   // never wait long for fonts
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  window.print();
+  setTimeout(()=>{document.title=t;done()},3000)};
 $('#send').onclick=()=>ask($('#q').value);
 $('#q').addEventListener('input',autoGrow);
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();ask($('#q').value)}});
@@ -819,7 +832,9 @@ $('#results').onclick=e=>{const b=e.target.closest('[data-act]'),row=e.target.cl
 $('#vid').onclick=e=>{const c=e.target.closest('[data-copy]');if(c){e.preventDefault();copyText(c.dataset.copy)}};
 
 $$('[data-i]').forEach(el=>el.innerHTML=ICON[el.dataset.i]);
-$('#bnav').onclick=e=>{const b=e.target.closest('.nb');if(!b)return;show(b.dataset.n);if(b.dataset.n==='search'&&!S.results.length)setTimeout(()=>$('#sq').focus(),60)};
+$('#bnav').onclick=e=>{const b=e.target.closest('.nb');if(!b)return;
+  if(!$('#reader').hidden){if(S.busy&&!confirm('Generation ruk jayega. Jaana hai?'))return;if(S.busy)S.ctrl?.abort();S.cur=null;renderHome()}
+  show(b.dataset.n);if(b.dataset.n==='search'&&!S.results.length)setTimeout(()=>$('#sq').focus(),60)};
 $('#tbMenu').onclick=()=>{renderLists();document.body.classList.add('drawer')};
 $('#dback').onclick=closeUI;
 $('#uiSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ui=b.dataset.u;store.set('nm_ui',S.ui);applyUI()};
@@ -840,7 +855,7 @@ $('#vbtn').onclick=()=>{if($('#link').value.trim())submitComposer();else listen(
 $('#trClose').onclick=()=>$('#trM').classList.remove('show');
 $('#trM').onclick=e=>{if(e.target.id==='trM')e.currentTarget.classList.remove('show')};
 $('#trGo').onclick=()=>{S.mode='text';$('#trM').classList.remove('show');generate()};
-$('#thGrid').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;store.set('nm_theme',S.theme);renderThemeGrid();toast('Theme: '+THEMES.find(t=>t.id===S.theme).name)};
+$('#thGrid').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;store.set('nm_theme',S.theme);themeFonts(S.theme);renderThemeGrid();toast('Theme: '+THEMES.find(t=>t.id===S.theme).name)};
 
 applyUI();updVoice();renderHome();show('home');
 if(!S.key)setTimeout(()=>openSettings(),400);
