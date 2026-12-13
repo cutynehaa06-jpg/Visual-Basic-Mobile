@@ -205,25 +205,21 @@ h2.sec{font-size:15px;margin:26px 0 10px;font-weight:600}
 
 <main class="wrap">
   <section id="home">
+    <nav class="tabs" id="homeTabs"><button data-v="notes" class="on">Notes banao</button><button data-v="search">YouTube Search</button></nav>
+    <div id="vNotes">
     <div class="hero">
       <h1>YouTube class se Notes PDF, 1 click me</h1>
       <p>Lecture ka link daalo. Poore, saaf aur samajh me aane wale notes pao – Hindi ya English me – print-ready A4 PDF ke saath.</p>
     </div>
     <div class="card">
       <div class="seg" id="modeSeg" style="align-self:flex-start">
-        <button data-m="search" class="on">Search</button>
-        <button data-m="link">Link</button>
-        <button data-m="text">Transcript</button>
-      </div>
-      <div id="searchBox" style="display:flex;flex-direction:column;gap:10px">
-        <div class="srow"><input id="sq" placeholder="Topic likho, jaise: Krebs cycle Hindi lecture" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="sgo">Search</button></div>
-        <label class="chk"><input type="checkbox" id="longOnly"> Sirf lambi lectures (20+ min)</label>
-        <div id="results"></div>
+        <button data-m="link" class="on">YouTube link</button>
+        <button data-m="text">Transcript paste</button>
       </div>
       <div id="linkBox" class="srow"><input id="link" placeholder="https://www.youtube.com/watch?v=..." inputmode="url" autocomplete="off"><button class="ghost" id="pasteBtn">Paste</button></div>
       <div id="textBox" hidden><textarea id="tr" rows="7" placeholder="Lecture ka spoken text / transcript yahan paste karo…"></textarea></div>
       <div class="row">
-        <div class="seg" id="langSeg"><button data-l="Hindi">हिंदी</button><button data-l="English">English</button></div>
+        <div class="seg langSeg" id="langSeg"><button data-l="Hindi">हिंदी</button><button data-l="English">English</button></div>
         <button class="btn pri" id="go">Notes banao</button>
       </div>
       <p class="hint" id="keyHint"></p>
@@ -234,6 +230,22 @@ h2.sec{font-size:15px;margin:26px 0 10px;font-weight:600}
     <h2 class="sec">Recent handbooks</h2>
     <div id="recent"></div>
     <p class="foot">AI notes me galti ho sakti hai. Important dates, formulas aur definitions apni textbook ya teacher se verify karo. Ye revision ka sahara hai, lecture dekhne ka replacement nahi.</p>
+    </div>
+    <div id="vSearch" hidden>
+      <div class="hero" style="padding-bottom:12px">
+        <h1>YouTube me search karo</h1>
+        <p>Topic likho, lecture chuno, phir seedha notes banao ya link copy karo.</p>
+      </div>
+      <div class="card">
+        <div class="srow"><input id="sq" placeholder="Jaise: Krebs cycle Hindi lecture" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="sgo">Search</button></div>
+        <div class="row">
+          <label class="chk"><input type="checkbox" id="longOnly"> Sirf lambi lectures (20+ min)</label>
+          <div class="row" style="gap:8px"><span class="hint">Notes ki bhasha</span><div class="seg langSeg"><button data-l="Hindi">हिंदी</button><button data-l="English">English</button></div></div>
+        </div>
+        <p class="hint" id="sHint"></p>
+        <div id="results"></div>
+      </div>
+    </div>
   </section>
 
   <section id="reader" hidden>
@@ -294,7 +306,7 @@ h2.sec{font-size:15px;margin:26px 0 10px;font-weight:600}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('Storage full hai – purane handbooks delete karo');return false}}};
-const S={key:store.get('nm_key',''),model:store.get('nm_model','gemini-flash-latest'),lang:store.get('nm_lang','Hindi'),mode:'search',hist:store.get('nm_hist',[]),cur:null,busy:false,ctrl:null,img:null,tab:'notes',err:null,t0:0,tick:0,raf:0};
+const S={key:store.get('nm_key',''),model:store.get('nm_model','gemini-flash-latest'),lang:store.get('nm_lang','Hindi'),mode:'link',hist:store.get('nm_hist',[]),cur:null,busy:false,ctrl:null,img:null,tab:'notes',err:null,t0:0,tick:0,raf:0};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
 
@@ -428,7 +440,7 @@ const CHAT_SYS=l=>`You are a friendly study assistant. The student's study handb
 
 ${FMT}`;
 
-S.ykey=store.get('nm_ykey','');S.results=[];S.q='';S.sErr='';S.sNote='';S.searching=false;
+S.ykey=store.get('nm_ykey','');S.view='notes';S.results=[];S.q='';S.sErr='';S.sNote='';S.searching=false;
 /* ---------- pdf themes ---------- */
 const THEMES=[{id:'classic',name:'Classic'},{id:'notebook',name:'Notebook'},{id:'color',name:'Study colors'},{id:'book',name:'Textbook'},{id:'graph',name:'Graph paper'}];
 S.theme=THEMES.some(t=>t.id===store.get('nm_theme','classic'))?store.get('nm_theme','classic'):'classic';
@@ -440,9 +452,9 @@ function renderThemes(){
 function show(v){$('#home').hidden=v!=='home';$('#reader').hidden=v!=='reader';scrollTo(0,0)}
 function goHome(){if(S.busy&&!confirm('Generation ruk jayega. Wapas jaana hai?'))return;if(S.busy)S.ctrl?.abort();S.cur=null;renderHome();show('home')}
 function renderHome(){
-  $$('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+  $$('.langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
   $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
-  $('#linkBox').hidden=S.mode!=='link';$('#textBox').hidden=S.mode!=='text';$('#searchBox').hidden=S.mode!=='search';$('#go').hidden=S.mode==='search';renderResults();
+  $('#linkBox').hidden=S.mode!=='link';$('#textBox').hidden=S.mode!=='text';setView(S.view);
   $('#keyHint').innerHTML=S.key?'Model: <b>'+esc(S.model)+'</b>':'Pehle ⚙ Key me apni Gemini API key daalo (free milti hai).';
   const r=$('#recent');
   r.innerHTML=S.hist.length?S.hist.map(h=>`<div class="rec" data-id="${h.id}"><div style="flex:1;min-width:0"><b>${esc(h.title||'Untitled')}</b><small>${h.lang==='Hindi'?'हिंदी':'English'} · ${new Date(h.created).toLocaleDateString()}</small></div><button class="x" data-del="${h.id}" aria-label="Delete">✕</button></div>`).join(''):'<div class="empty">Abhi koi handbook nahi. Upar link daalo aur pehla bana lo.</div>'}
@@ -585,11 +597,12 @@ async function searchGemini(q){
   const out=[];
   items.forEach((x,i)=>{const v=ver[i];if(v.dead)return;if(v.ok){x.title=v.title;x.channel=v.channel}if(!x.title)x.title='YouTube video';out.push(x)});
   return out}
+function setView(v){S.view=v;$$('#homeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));$('#vNotes').hidden=v!=='notes';$('#vSearch').hidden=v!=='search';if(v==='search')renderResults()}
 let sSeq=0;
 async function doSearch(){
   const q=$('#sq').value.trim();if(!q)return;
   const direct=parseYT(q);
-  if(direct){S.mode='link';$('#link').value='https://www.youtube.com/watch?v='+direct;renderHome();toast('Ye to link hai, seedha Notes banao dabao');return}
+  if(direct){S.mode='link';S.view='notes';$('#link').value='https://www.youtube.com/watch?v='+direct;renderHome();toast('Ye to link hai, seedha Notes banao dabao');return}
   if(!S.key&&!S.ykey)return openSettings('Search ke liye Gemini API key chahiye.');
   const my=++sSeq;S.q=q;S.results=[];S.sErr='';S.sNote='';S.searching=true;renderResults();
   try{
@@ -601,7 +614,7 @@ async function doSearch(){
   }catch(e){if(my!==sSeq)return;S.sErr=e.message||'Search fail ho gaya'}
   finally{if(my===sSeq){S.searching=false;renderResults()}}}
 function renderResults(){
-  const el=$('#results');if(!el)return;let h='';
+  const el=$('#results');if(!el)return;let h='';const sh=$('#sHint');if(sh)sh.textContent=S.ykey?'YouTube Data API se search ho raha hai.':'Gemini + Google Search se search hoga. Behtar results ke liye ⚙ Key me YouTube API key daalo.';
   if(S.searching)h='<div class="bar"></div><p class="stat">YouTube me dhundh raha hoon…</p>';
   else{
     if(S.sNote)h+=`<p class="hint">${esc(S.sNote)}</p>`;
@@ -614,13 +627,14 @@ function renderResults(){
 function openSettings(msg){$('#key').value=S.key;$('#ykey').value=S.ykey;$('#model').value=S.model;if(msg)$('#setMsg').textContent=msg;$('#setM').classList.add('show')}
 
 /* ---------- events ---------- */
-$('#logo').onclick=goHome;$('#hBtn').onclick=()=>{if(!$('#reader').hidden)goHome();else $('#recent').scrollIntoView({behavior:'smooth'})};
+$('#logo').onclick=goHome;$('#hBtn').onclick=()=>{S.view='notes';if(!$('#reader').hidden)goHome();else{setView('notes');$('#recent').scrollIntoView({behavior:'smooth'})}};
+$('#homeTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;setView(b.dataset.v);scrollTo(0,0);if(b.dataset.v==='search'&&!S.results.length)setTimeout(()=>$('#sq').focus(),50)};
 $('#sBtn').onclick=()=>openSettings();
 $('#setM').onclick=e=>{if(e.target.id==='setM')e.currentTarget.classList.remove('show')};
 $('#saveSet').onclick=()=>{S.key=$('#key').value.trim();S.model=$('#model').value.trim()||'gemini-flash-latest';store.set('nm_key',S.key);store.set('nm_model',S.model);S.ykey=$('#ykey').value.trim();store.set('nm_ykey',S.ykey);$('#setM').classList.remove('show');renderHome();toast('Save ho gaya')};
 $('#wipe').onclick=()=>{if(confirm('Key, saare handbooks aur chats hata doon?')){['nm_key','nm_model','nm_lang','nm_hist','nm_ykey','nm_theme'].forEach(k=>localStorage.removeItem(k));S.key='';S.ykey='';S.hist=[];S.cur=null;$('#setM').classList.remove('show');renderHome();show('home')}};
 $('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;renderHome()};
-$('#langSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;store.set('nm_lang',S.lang);renderHome()};
+$$('.langSeg').forEach(el=>el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;store.set('nm_lang',S.lang);renderHome()});
 $('#go').onclick=()=>generate();
 $('#link').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
 $('#recent').onclick=e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();if(confirm('Ye handbook delete karun?')){S.hist=S.hist.filter(h=>h.id!==d.dataset.del);store.set('nm_hist',S.hist);renderHome()}return}
