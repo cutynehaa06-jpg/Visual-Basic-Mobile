@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Notemap">
+<title>Notemap AI – YouTube class se Notes PDF</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Caveat:wght@500;700&family=Patrick+Hand&family=Poppins:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#09090b;--s1:#111114;--s2:#18181b;--s3:#27272a;--bd:#27272a;--tx:#fafafa;--mu:#a1a1aa;--ac:#8b5cf6;--ac2:#6366f1;--er:#f87171;
+--mt:#e4e4e7;--mh:#a78bfa;--mq:rgba(139,92,246,.12);--mb:#3f3f46;--mth:#1f1f25}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--tx);font:15px/1.6 Inter,'Noto Sans Devanagari',system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+button,input,textarea{font:inherit;color:inherit}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:20;background:rgba(9,9,11,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:16px;cursor:pointer}
+.logo i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:grid;place-items:center;font-style:normal;font-size:15px}
+.grow{flex:1}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.ghost{background:var(--s2);border:1px solid var(--bd);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:500;cursor:pointer;color:var(--tx)}
+.ghost:active{background:var(--s3)}
+.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:600;cursor:pointer;color:#fff}
+.pri{background:linear-gradient(135deg,var(--ac),var(--ac2))}
+.pri:disabled{opacity:.5}
+.hero{padding:22px 0 18px}
+.hero h1{font-size:clamp(26px,6.4vw,40px);line-height:1.2;font-weight:700;letter-spacing:-.02em}
+.hero p{color:var(--mu);margin-top:10px;max-width:560px}
+.card{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+input[type=text],input[type=password],input:not([type]),textarea{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:13px 14px;outline:0;resize:vertical}
+input:focus,textarea:focus{border-color:var(--ac)}
+::placeholder{color:#71717a}
+.seg{display:inline-flex;background:var(--s2);border:1px solid var(--bd);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;color:var(--mu);padding:8px 15px;border-radius:9px;font-weight:500;cursor:pointer}
+.seg .on{background:var(--s3);color:#fff}
+.hint{font-size:13px;color:var(--mu)}
+.hint a{color:var(--mh)}
+.feat{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 4px}
+.feat span{font-size:13px;color:var(--mu);border:1px solid var(--bd);border-radius:999px;padding:5px 12px}
+h2.sec{font-size:15px;margin:26px 0 10px;font-weight:600}
+.rec{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
+.rec:active{background:var(--s2)}
+.rec b{display:block;font-weight:600;font-size:14px;line-height:1.35}
+.rec small{color:var(--mu);font-size:12px}
+.rec .x{background:none;border:0;color:var(--mu);font-size:18px;padding:4px 8px;cursor:pointer}
+.empty{color:var(--mu);font-size:14px;border:1px dashed var(--bd);border-radius:14px;padding:16px;text-align:center}
+.foot{color:#71717a;font-size:12px;margin-top:28px}
+/* reader */
+.topbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.vid{display:flex;gap:12px;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:10px;margin-bottom:12px;align-items:center}
+.vid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--s2);flex:none}
+.vid b{font-size:14.5px;line-height:1.35;display:block}
+.vid small{color:var(--mu);font-size:12px}
+.tabs{display:flex;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-bottom:14px;position:sticky;top:calc(53px + env(safe-area-inset-top));z-index:10}
+.tabs button{flex:1;border:0;background:transparent;color:var(--mu);padding:9px;border-radius:10px;font-weight:500;cursor:pointer}
+.tabs .on{background:var(--s3);color:#fff}
+.bar{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--ac),transparent);background-size:200% 100%;animation:sl 1.3s linear infinite;margin:6px 0 12px}
+@keyframes sl{to{background-position:-200% 0}}
+@media(prefers-reduced-motion:reduce){.bar{animation:none;background:var(--ac)}}
+.stat{color:var(--mu);font-size:13px}
+.err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px}
+.err p{margin-bottom:10px;word-break:break-word}
+.err .row{justify-content:flex-start}
+/* markdown */
+.md{color:var(--mt);font-size:15px;overflow-wrap:anywhere}
+.md h1{font-size:23px;margin:4px 0 12px;line-height:1.3}
+.md h2{font-size:18px;margin:24px 0 8px;padding-left:10px;border-left:4px solid var(--mh);line-height:1.35;break-after:avoid}
+.md h3{font-size:16px;margin:16px 0 6px;color:var(--mh);break-after:avoid}
+.md h4{font-size:14.5px;margin:12px 0 4px}
+.md p{margin:8px 0}
+.md ul,.md ol{margin:8px 0;padding-left:22px}
+.md li{margin:3px 0}
+.md blockquote{margin:12px 0;padding:8px 14px;background:var(--mq);border-left:4px solid var(--mh);border-radius:0 10px 10px 0;break-inside:avoid}
+.md blockquote p{margin:4px 0}
+.md .tw{overflow-x:auto;margin:12px 0;break-inside:avoid}
+.md table{border-collapse:collapse;width:100%;font-size:13.5px}
+.md th,.md td{border:1px solid var(--mb);padding:6px 9px;text-align:left;vertical-align:top}
+.md th{background:var(--mth)}
+.md hr{border:0;border-top:1px solid var(--mb);margin:16px 0}
+.md sub,.md sup{line-height:0;font-size:.75em}
+.md code{background:var(--mth);padding:1px 5px;border-radius:5px;font-size:.9em}
+.md pre{background:var(--mth);padding:10px;border-radius:8px;overflow:auto;font-size:13px;white-space:pre-wrap;margin:10px 0}
+.doc{--mt:#18181b;--mh:#6d28d9;--mq:#f5f3ff;--mb:#d4d4d8;--mth:#ede9fe}
+.paper{background:#fff;border-radius:12px;padding:22px 18px;margin-top:12px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.paper.md{font-size:14px}
+@media(min-width:700px){.paper{padding:40px 48px}}
+/* youtube search */
+.srow{display:flex;gap:8px;align-items:stretch}
+.srow input{flex:1;min-width:0;width:auto}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mu);cursor:pointer}
+.chk input{accent-color:var(--ac);width:16px;height:16px}
+.res{display:flex;gap:12px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-top:10px}
+.rth{position:relative;flex:none;width:128px;align-self:flex-start}
+.rth img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--s3);display:block}
+.rth span{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.82);color:#fff;font-size:11px;padding:1px 6px;border-radius:5px}
+.rin{min-width:0;flex:1}
+.rin b{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rin small{color:var(--mu);font-size:12px;display:block;margin-top:2px}
+.ra{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sm{padding:8px 14px;font-size:13px;border-radius:10px}
+/* pdf themes */
+.themes{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
+.thb{flex:none;width:86px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mu)}
+.thb.on{border-color:var(--ac);color:#fff;background:var(--s3)}
+.sw{width:54px;height:68px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:24px;color:#111;background:#fff}
+.sw-classic{font-family:Inter,sans-serif;font-weight:700;color:#6d28d9}
+.sw-notebook{font-family:Caveat,Kalam,cursive;font-weight:700;font-size:28px;color:#1e2a5e;background:linear-gradient(90deg,transparent 9px,#e57373 9px,#e57373 10px,transparent 10px),repeating-linear-gradient(#fffef8 0,#fffef8 9px,#bcd3ee 9px,#bcd3ee 10px)}
+.sw-color{font-family:Poppins,sans-serif;font-weight:600;color:#1e3a8a;background:linear-gradient(#dbeafe,#dbeafe) 0 6px/100% 22px no-repeat,#fff}
+.sw-book{font-family:Merriweather,serif;border-top:3px double #111;border-bottom:3px double #111}
+.sw-graph{font-family:'Patrick Hand',Kalam,sans-serif;color:#047857;background-color:#fcfffd;background-image:linear-gradient(#cfe8dc 1px,transparent 1px),linear-gradient(90deg,#cfe8dc 1px,transparent 1px);background-size:9px 9px}
+/* Notebook: handwriting on ruled paper (30px grid keeps text on the lines) */
+.md.th-notebook{font-family:Kalam,'Noto Sans Devanagari',cursive;font-size:16px;line-height:30px;color:#1e2a5e;padding:30px 16px 30px 46px;background-color:#fffef8;background-image:linear-gradient(90deg,transparent 34px,#e57373 34px,#e57373 36px,transparent 36px),repeating-linear-gradient(to bottom,transparent 0,transparent 29px,#bcd3ee 29px,#bcd3ee 30px)}
+.md.th-notebook h1{font:700 40px/60px Caveat,Kalam,'Noto Sans Devanagari',cursive;margin:0 0 30px;padding:0;border:0;color:#b91c1c}
+.md.th-notebook h2{font:700 28px/30px Caveat,Kalam,'Noto Sans Devanagari',cursive;margin:30px 0 0;padding:0;border:0;color:#0f766e;text-decoration:underline wavy #f59e0b;text-underline-offset:4px}
+.md.th-notebook h3{font:700 23px/30px Caveat,Kalam,'Noto Sans Devanagari',cursive;margin:30px 0 0;color:#7c3aed}
+.md.th-notebook h4{font:700 16px/30px Kalam,'Noto Sans Devanagari',cursive;margin:0}
+.md.th-notebook p{margin:0 0 30px}
+.md.th-notebook ul,.md.th-notebook ol{margin:0 0 30px;padding-left:24px}
+.md.th-notebook li{margin:0}
+.md.th-notebook blockquote{margin:0 0 30px;padding:0 14px;background:#fff3a8;border:0;border-radius:3px;box-shadow:2px 3px 0 rgba(0,0,0,.14)}
+.md.th-notebook blockquote p,.md.th-notebook blockquote ul,.md.th-notebook blockquote ol{margin:0}
+.md.th-notebook .tw{margin:0 0 30px}
+.md.th-notebook table{font-size:15px}
+.md.th-notebook th,.md.th-notebook td{border:0;padding:0 8px;line-height:30px;box-shadow:inset 0 0 0 1px #8aa0c8;background:rgba(255,254,248,.75)}
+.md.th-notebook th{background:#dbeafe;font-weight:700}
+.md.th-notebook hr{border:0;margin:0;height:30px;background:linear-gradient(#94a3b8,#94a3b8) 0 14px/100% 2px no-repeat}
+.md.th-notebook b{background:linear-gradient(transparent 55%,rgba(253,224,71,.75) 55%)}
+.md.th-notebook pre{margin:0 0 30px;line-height:30px;background:transparent}
+.md.th-notebook code{background:transparent;color:#b91c1c;padding:0}
+/* Study colors */
+.md.th-color{font-family:Poppins,'Noto Sans Devanagari',sans-serif;font-size:13.5px;line-height:1.75;color:#1f2937}
+.md.th-color h1{font-size:26px;font-weight:700;color:#4338ca;border-bottom:4px solid #c7d2fe;padding-bottom:8px;margin:0 0 14px}
+.md.th-color h2{font-size:17px;font-weight:600;padding:5px 12px;border:0;border-left:6px solid #3b82f6;border-radius:0 10px 10px 0;background:#dbeafe;color:#1e3a8a}
+.md.th-color h2:nth-of-type(3n+2){border-color:#10b981;background:#d1fae5;color:#065f46}
+.md.th-color h2:nth-of-type(3n){border-color:#f59e0b;background:#fef3c7;color:#92400e}
+.md.th-color h3{font-size:15px;font-weight:600;color:#be185d}
+.md.th-color b{font-weight:600;color:#111;background:linear-gradient(transparent 58%,#fde68a 58%)}
+.md.th-color blockquote{background:#ecfdf5;border:1px solid #a7f3d0;border-left:6px solid #10b981;border-radius:10px}
+.md.th-color th{background:#e0e7ff;color:#3730a3}
+.md.th-color li::marker{color:#6366f1}
+/* Textbook */
+.md.th-book{font-family:Merriweather,'Noto Serif Devanagari',Georgia,serif;font-size:12.5px;line-height:1.85;color:#111;text-align:justify}
+.md.th-book h1{text-align:center;font-size:23px;font-weight:700;border-top:3px double #111;border-bottom:3px double #111;padding:10px 0;margin:0 0 18px}
+.md.th-book h2{font-size:16.5px;font-weight:700;color:#111;border:0;border-bottom:1.5px solid #111;padding:0 0 4px;margin:26px 0 10px;text-align:left}
+.md.th-book h3{font-size:14px;font-style:italic;color:#111;text-align:left}
+.md.th-book h4,.md.th-book li{text-align:left}
+.md.th-book blockquote{background:#f4f4f5;border:1px solid #a1a1aa;border-radius:2px;text-align:left}
+.md.th-book table{border-top:2px solid #111;border-bottom:2px solid #111}
+.md.th-book th,.md.th-book td{border:0;border-bottom:1px solid #a1a1aa;text-align:left}
+.md.th-book th{background:#f4f4f5;color:#111}
+/* Graph paper */
+.md.th-graph{font-family:'Patrick Hand',Kalam,'Noto Sans Devanagari',sans-serif;font-size:17px;line-height:1.5;color:#0f172a;background-color:#fcfffd;background-image:linear-gradient(#cfe8dc 1px,transparent 1px),linear-gradient(90deg,#cfe8dc 1px,transparent 1px);background-size:24px 24px}
+.md.th-graph h1{font-family:Kalam,'Noto Sans Devanagari',cursive;font-size:28px;font-weight:700;color:#047857;margin:0 0 14px}
+.md.th-graph h2{font-family:Kalam,'Noto Sans Devanagari',cursive;font-size:20px;font-weight:700;color:#b45309;border:0;border-bottom:3px solid #f59e0b;padding:0 0 2px;display:inline-block}
+.md.th-graph h3{font-family:Kalam,'Noto Sans Devanagari',cursive;font-size:17px;color:#1d4ed8}
+.md.th-graph blockquote{background:#fffbe6;border:2px dashed #f59e0b;border-radius:10px}
+.md.th-graph th{background:#d1fae5}
+.md.th-graph td{background:rgba(255,255,255,.85)}
+/* chat */
+#msgs{display:flex;flex-direction:column;gap:10px;padding-bottom:12px;min-height:120px}
+.m{max-width:92%;border-radius:16px;padding:10px 14px;font-size:14.5px}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;white-space:pre-wrap}
+.m.b{align-self:flex-start;background:var(--s1);border:1px solid var(--bd)}
+.m img{max-width:200px;border-radius:10px;display:block;margin-bottom:6px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:none}
+.chips button{flex:none;background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;white-space:nowrap}
+.composer{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:8px;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{border:0;background:transparent;padding:9px 8px;resize:none;max-height:120px;flex:1}
+.composer .ic{background:var(--s2);border:1px solid var(--bd);border-radius:12px;width:42px;height:42px;cursor:pointer;flex:none}
+.composer .snd{width:42px;height:42px;padding:0;border-radius:12px;flex:none}
+#prev{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mu);margin-bottom:8px}
+#prev img{height:44px;border-radius:8px}
+/* modal + toast */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal.show{display:flex}
+.sheet{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:18px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
+.sheet h3{font-size:17px}
+.sheet label{font-size:13px;color:var(--mu);display:block;margin-bottom:5px}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:#fafafa;color:#09090b;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#printArea{display:none}
+@media print{
+ body>*:not(#printArea){display:none!important}
+ body{background:#fff}
+ #printArea{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #printArea.th-classic{font-size:12.5px}
+ @page{size:A4;margin:14mm}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo"><i>📘</i>Notemap AI</div>
+  <div class="grow"></div>
+  <button class="ghost" id="hBtn">History</button>
+  <button class="ghost" id="sBtn" aria-label="Settings">⚙ Key</button>
+</header>
+
+<main class="wrap">
+  <section id="home">
+    <div class="hero">
+      <h1>YouTube class se Notes PDF, 1 click me</h1>
+      <p>Lecture ka link daalo. Poore, saaf aur samajh me aane wale notes pao – Hindi ya English me – print-ready A4 PDF ke saath.</p>
+    </div>
+    <div class="card">
+      <div class="seg" id="modeSeg" style="align-self:flex-start">
+        <button data-m="search" class="on">Search</button>
+        <button data-m="link">Link</button>
+        <button data-m="text">Transcript</button>
+      </div>
+      <div id="searchBox" style="display:flex;flex-direction:column;gap:10px">
+        <div class="srow"><input id="sq" placeholder="Topic likho, jaise: Krebs cycle Hindi lecture" enterkeyhint="search" autocomplete="off"><button class="btn pri" id="sgo">Search</button></div>
+        <label class="chk"><input type="checkbox" id="longOnly"> Sirf lambi lectures (20+ min)</label>
+        <div id="results"></div>
+      </div>
+      <div id="linkBox" class="srow"><input id="link" placeholder="https://www.youtube.com/watch?v=..." inputmode="url" autocomplete="off"><button class="ghost" id="pasteBtn">Paste</button></div>
+      <div id="textBox" hidden><textarea id="tr" rows="7" placeholder="Lecture ka spoken text / transcript yahan paste karo…"></textarea></div>
+      <div class="row">
+        <div class="seg" id="langSeg"><button data-l="Hindi">हिंदी</button><button data-l="English">English</button></div>
+        <button class="btn pri" id="go">Notes banao</button>
+      </div>
+      <p class="hint" id="keyHint"></p>
+    </div>
+    <div class="feat">
+      <span>Hindi / English notes</span><span>Headings + key points</span><span>Revision summary</span><span>Practice questions</span><span>Print-ready A4 PDF</span><span>Study assistant</span><span>Photo se sawaal</span>
+    </div>
+    <h2 class="sec">Recent handbooks</h2>
+    <div id="recent"></div>
+    <p class="foot">AI notes me galti ho sakti hai. Important dates, formulas aur definitions apni textbook ya teacher se verify karo. Ye revision ka sahara hai, lecture dekhne ka replacement nahi.</p>
+  </section>
+
+  <section id="reader" hidden>
+    <div class="topbar">
+      <button class="ghost" id="back">← Back</button>
+      <div class="grow"></div>
+      <button class="ghost" id="trBtn">Translate</button>
+      <button class="ghost" id="stop" hidden>■ Stop</button>
+    </div>
+    <div class="vid" id="vid"></div>
+    <nav class="tabs" id="tabs">
+      <button data-t="notes" class="on">Notes</button>
+      <button data-t="chat">Ask AI</button>
+      <button data-t="pdf">PDF</button>
+    </nav>
+    <div id="pNotes">
+      <div id="status"></div>
+      <div id="notes" class="md"></div>
+    </div>
+    <div id="pChat" hidden>
+      <div id="msgs"></div>
+      <div class="chips" id="chips"></div>
+      <div class="composer-wrap">
+        <div id="prev" hidden></div>
+        <div class="composer">
+          <button class="ic" id="attach" title="Photo attach karo">📷</button>
+          <input type="file" id="file" accept="image/*" hidden>
+          <textarea id="q" rows="1" placeholder="Is handbook se kuch bhi pucho…"></textarea>
+          <button class="btn pri snd" id="send" aria-label="Send">➤</button>
+        </div>
+      </div>
+    </div>
+    <div id="pPdf" hidden>
+      <button class="btn pri" id="dl">Download PDF</button>
+      <p class="hint" style="margin-top:8px">Print screen khulega: Destination me <b>Save as PDF</b> chuno, paper size A4. Handwriting fonts ke liye internet chahiye.</p>
+      <div class="themes" id="themes"></div>
+      <div class="paper doc md th-classic" id="paper"></div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="setM">
+  <div class="sheet">
+    <h3>Gemini API key</h3>
+    <p class="hint" id="setMsg">Free key banao: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Key sirf tumhare browser me save hoti hai aur sirf Google ko bheji jaati hai.</p>
+    <div><label for="key">API key</label><input id="key" type="password" autocomplete="off" placeholder="AIza…"></div>
+    <div><label for="model">Model</label><input id="model" list="models" autocomplete="off"></div>
+    <div><label for="ykey">YouTube Data API key (optional, behtar search)</label><input id="ykey" type="password" autocomplete="off" placeholder="AIza…"></div>
+    <p class="hint">Is key ke bina search Gemini + Google Search se hota hai (isi Gemini key se). Behtar results ke liye Google Cloud Console me YouTube Data API v3 enable karke API key banao (free, lagbhag 100 searches/din).</p>
+    <datalist id="models"><option value="gemini-flash-latest"><option value="gemini-pro-latest"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"><option value="gemini-2.5-flash-lite"></datalist>
+    <div class="row"><button class="ghost" id="wipe">Saara data hatao</button><button class="btn pri" id="saveSet">Save</button></div>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="printArea" class="doc md"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('Storage full hai – purane handbooks delete karo');return false}}};
+const S={key:store.get('nm_key',''),model:store.get('nm_model','gemini-flash-latest'),lang:store.get('nm_lang','Hindi'),mode:'search',hist:store.get('nm_hist',[]),cur:null,busy:false,ctrl:null,img:null,tab:'notes',err:null,t0:0,tick:0,raf:0};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
+
+/* ---------- markdown ---------- */
+function inl(s){s=esc(s).replace(/&lt;(sub|sup)&gt;([\w+\-]{1,6})&lt;\/\1&gt;/g,'<$1>$2</$1>');return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>')}
+function mdRaw(src){
+  const L=String(src).replace(/\r/g,'').split('\n');let h='',i=0;
+  const isTr=l=>/^\s*\|.*\|\s*$/.test(l);
+  const sepAt=k=>k<L.length&&/^\s*\|?\s*:?-{2,}/.test(L[k]);
+  const li=/^\s*([-*•]|\d+[.)])\s+/;
+  while(i<L.length){
+    const l=L[i];let m;
+    if(/^```/.test(l)){const c=[];i++;while(i<L.length&&!/^```/.test(L[i]))c.push(L[i++]);i++;h+='<pre>'+esc(c.join('\n'))+'</pre>';continue}
+    if(!l.trim()){i++;continue}
+    if(m=l.match(/^(#{1,4})\s+(.*)/)){const n=m[1].length;h+=`<h${n}>${inl(m[2])}</h${n}>`;i++;continue}
+    if(/^\s*([-*_])\1{2,}\s*$/.test(l)){h+='<hr>';i++;continue}
+    if(isTr(l)&&sepAt(i+1)){
+      const row=x=>x.trim().replace(/^\||\|$/g,'').split('|').map(s=>s.trim());
+      const hd=row(l);i+=2;const b=[];while(i<L.length&&isTr(L[i]))b.push(row(L[i++]));
+      h+='<div class="tw"><table><thead><tr>'+hd.map(c=>'<th>'+inl(c)+'</th>').join('')+'</tr></thead><tbody>'+b.map(r=>'<tr>'+r.map(c=>'<td>'+inl(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';continue}
+    if(/^>/.test(l)){const q=[];while(i<L.length&&/^>/.test(L[i]))q.push(L[i++].replace(/^>\s?/,''));h+='<blockquote>'+mdRaw(q.join('\n'))+'</blockquote>';continue}
+    if(li.test(l)){const ord=/^\s*\d+[.)]/.test(l),items=[];
+      while(i<L.length&&li.test(L[i])){const mm=L[i].match(/^(\s*)([-*•]|\d+[.)])\s+(.*)/);items.push([Math.floor(mm[1].length/2),mm[3]]);i++}
+      h+=(ord?'<ol>':'<ul>')+items.map(([d,t])=>`<li style="margin-left:${d*18}px">${inl(t)}</li>`).join('')+(ord?'</ol>':'</ul>');continue}
+    const p=[];
+    while(i<L.length&&L[i].trim()&&!/^(#{1,4}\s|```|>)/.test(L[i])&&!li.test(L[i])&&!(isTr(L[i])&&sepAt(i+1)))p.push(L[i++]);
+    if(!p.length)p.push(L[i++]);
+    h+='<p>'+p.map(inl).join('<br>')+'</p>';
+  }
+  return h}
+
+/* ---------- LaTeX cleanup (safety net) ---------- */
+const TEXCMD='text|textbf|textit|textrm|textsf|mathrm|mathbf|mathit|mathsf|mbox|underline|emph|operatorname';
+const TEXSYM={rightarrow:'→',to:'→',Rightarrow:'⇒',leftarrow:'←',leftrightarrow:'↔',times:'×',div:'÷',neq:'≠',approx:'≈',leq:'≤',geq:'≥',cdot:'·',ldots:'…',dots:'…'};
+function unTex(x){
+  let p;
+  for(let k=0;k<5&&p!==x;k++){p=x;
+    x=x.replace(/\\textbf\s*\{([^{}]*)\}/g,'**$1**').replace(/\\(?:textit|emph)\s*\{([^{}]*)\}/g,'*$1*').replace(new RegExp('\\\\(?:'+TEXCMD+')\\s*\\{([^{}]*)\\}','g'),'$1')}
+  return x.replace(/\\(rightarrow|to|Rightarrow|leftarrow|leftrightarrow|times|div|neq|approx|leq|geq|cdot|ldots|dots)(?![a-zA-Z])/g,(m,n)=>TEXSYM[n])
+    .replace(/\\\\/g,'\n').replace(/\\(?:quad|qquad)(?![a-zA-Z])|\\[,;:!]/g,' ')}
+function unwrapTex(x,display){
+  let y=unTex(x);
+  y=y.replace(/(?<![A-Za-z])([A-Za-z]{1,3})_\{?([A-Za-z0-9]{1,4})\}?(?![A-Za-z0-9_])/g,'$1<sub>$2</sub>');
+  if(/\\[a-zA-Z]+|[\^=]|[{}]/.test(y.replace(/\\[_{}%&#]/g,'')))return null;       // real math: leave untouched
+  if(!display&&(/^\s|\s$/.test(y)||/^\d/.test(y)))return null;                      // looks like currency ($5 and $10)
+  y=y.replace(/\\([_{}%&#])/g,'$1');
+  return display?y.trim():y}
+function cleanMd(src){
+  const keep=[];
+  let s=String(src).replace(/```[\s\S]*?(?:```|$)|`[^`\n]*`/g,m=>{keep.push(m);return '\u0000'+(keep.length-1)+'\u0000'});
+  if(s.indexOf('$')>=0){
+    s=s.replace(/\$\$([\s\S]+?)\$\$/g,(m,x)=>{if(x.length>600||/\n\s*\n/.test(x))return m;const r=unwrapTex(x,true);return r==null?m:r});
+    s=s.replace(/\$([^$\n]+?)\$/g,(m,x)=>{const r=unwrapTex(x,false);return r==null?m:r});
+  }
+  return s.replace(/\u0000(\d+)\u0000/g,(m,i)=>keep[i])}
+function md2html(src){return mdRaw(cleanMd(src))}
+
+/* ---------- gemini ---------- */
+async function geminiOnce(model,contents,system,onText){
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse`,{
+    method:'POST',signal:S.ctrl.signal,
+    headers:{'Content-Type':'application/json','x-goog-api-key':S.key},
+    body:JSON.stringify({contents,systemInstruction:{parts:[{text:system}]},generationConfig:{temperature:.4,maxOutputTokens:32768}})});
+  if(!r.ok){let m='Error '+r.status;try{const j=await r.json();m=j.error?.message||m}catch{}const e=new Error(m);e.status=r.status;throw e}
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='',block='';
+  for(;;){
+    const {done,value}=await rd.read();if(done)break;
+    buf+=dec.decode(value,{stream:true});let i;
+    while((i=buf.indexOf('\n'))>=0){
+      const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
+      if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(!d||d==='[DONE]')continue;
+      try{const j=JSON.parse(d);const c=j.candidates?.[0];if(c?.finishReason&&c.finishReason!=='STOP'&&c.finishReason!=='MAX_TOKENS')block=c.finishReason;
+        for(const p of c?.content?.parts||[])if(p.text&&!p.thought)out+=p.text;
+        if(j.promptFeedback?.blockReason)block=j.promptFeedback.blockReason;
+        onText&&onText(out)}catch{}
+    }
+  }
+  if(!out)throw new Error(block?('Gemini ne response block kiya: '+block):'Khaali response aaya. Video private, region-locked ya bahut lamba ho sakta hai.');
+  return out}
+
+const sleep=(ms,sig)=>new Promise((res,rej)=>{const t=setTimeout(res,ms);sig.addEventListener('abort',()=>{clearTimeout(t);rej(new DOMException('Aborted','AbortError'))},{once:true})});
+async function gemini(contents,system,onText){
+  S.ctrl=new AbortController();
+  const models=[S.model];if(!/lite/i.test(S.model))models.push('gemini-flash-lite-latest');
+  let last;
+  for(let m=0;m<models.length;m++){
+    for(let a=0;a<3;a++){
+      let got=false;
+      try{return await geminiOnce(models[m],contents,system,t=>{got=true;if(S.note){S.note='';renderStatus()}onText&&onText(t)})}
+      catch(e){
+        last=e;
+        if(e.name==='AbortError'||got)throw e;
+        const retry=[429,500,503].includes(e.status)||(e.status===undefined&&e.name==='TypeError');
+        if(!retry)throw e;
+        if(a<2){for(let s=[5,15][a];s>0;s--){S.note=`Server busy / limit hit (${e.status||'network'}). ${s}s me dobara try ho raha hai…`;renderStatus();await sleep(1000,S.ctrl.signal)}S.note=''}
+      }
+    }
+    if(m<models.length-1){S.note='Lighter model try ho raha hai: '+models[m+1];renderStatus();toast('Lighter model par switch kiya')}
+  }
+  S.note='';renderStatus();throw last}
+
+const FMT=`FORMATTING RULES (strict):
+- NEVER use LaTeX math delimiters ($...$ or $$...$$) or LaTeX commands (\\text{}, \\frac{}, \\rightarrow, etc.) for non-mathematical content such as grammar terms, verb forms, sentence structures, punctuation or labels.
+- Write verb forms and grammar labels as plain text or HTML subscripts: V<sub>1</sub>, V<sub>2</sub>, V<sub>3</sub> (or V1, V2, V3), [Subject + Verb], -ing, and a plain ! character.
+- Show example and practice sentences in blockquote callouts ("> ...") or in bold or italics, never inside $$\\text{...}$$.
+- Reserve $...$ and $$...$$ strictly for genuine mathematical or scientific equations. Prefer plain text with Unicode symbols (×, ÷, →, ², ₂) instead of LaTeX wherever possible.
+- Use only Markdown plus the HTML tags <sub> and <sup>. No other HTML.`;
+const NOTES_SYS=l=>`You are an expert teacher who turns lectures into complete, exam-ready study handbooks for Indian students (UPSC, SSC, Railway, Bank, State PCS, Teaching, Boards, University).
+${l==='Hindi'?'Write everything in simple, clear Hindi (Devanagari script). Keep technical terms, names and formulas in English where students normally use them.':'Write everything in simple, clear English.'}
+Explain the content; never copy the transcript word for word. Output clean Markdown only.
+
+${FMT}`;
+const NOTES_USER=`Create a complete handbook from this lecture.
+
+Structure:
+# <Lecture title>
+> 3-line overview of the lecture
+
+Then ## headings (and ### subheadings) that follow the lecture's own order. Under each: explained notes, definitions, examples, formulas, dates, names, and Markdown tables wherever things are compared. End every section with a blockquote that starts with "**Key Points**" and lists the main takeaways.
+
+Finish with:
+## Quick Revision Summary
+(10 to 15 short bullets)
+## Important Terms
+(term – one-line meaning)
+## Practice Questions
+(10 questions, mix of MCQ and short answer, each with its answer)
+
+Rules: cover the whole lecture including the end; do not invent facts; if something is only shown on screen and never spoken, write "[unclear in video]"; output nothing outside the handbook.`;
+const CHAT_SYS=l=>`You are a friendly study assistant. The student's study handbook is provided in the first message. Use it first, then add explanations, examples, or solve problems as asked. If the student sends a photo of a notebook, question paper or diagram, read it and help. Reply in ${l==='Hindi'?'simple Hindi (Devanagari, technical terms in English)':'simple English'}. Be concise; Markdown is fine. For quizzes, ask one question at a time and wait for the answer.
+
+${FMT}`;
+
+S.ykey=store.get('nm_ykey','');S.results=[];S.q='';S.sErr='';S.sNote='';S.searching=false;
+/* ---------- pdf themes ---------- */
+const THEMES=[{id:'classic',name:'Classic'},{id:'notebook',name:'Notebook'},{id:'color',name:'Study colors'},{id:'book',name:'Textbook'},{id:'graph',name:'Graph paper'}];
+S.theme=THEMES.some(t=>t.id===store.get('nm_theme','classic'))?store.get('nm_theme','classic'):'classic';
+function renderThemes(){
+  $('#themes').innerHTML=THEMES.map(t=>`<button class="thb${t.id===S.theme?' on':''}" data-th="${t.id}"><i class="sw sw-${t.id}">Aa</i>${t.name}</button>`).join('');
+  $('#paper').className='paper doc md th-'+S.theme;$('#printArea').className='doc md th-'+S.theme}
+
+/* ---------- views ---------- */
+function show(v){$('#home').hidden=v!=='home';$('#reader').hidden=v!=='reader';scrollTo(0,0)}
+function goHome(){if(S.busy&&!confirm('Generation ruk jayega. Wapas jaana hai?'))return;if(S.busy)S.ctrl?.abort();S.cur=null;renderHome();show('home')}
+function renderHome(){
+  $$('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===S.lang));
+  $$('#modeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m===S.mode));
+  $('#linkBox').hidden=S.mode!=='link';$('#textBox').hidden=S.mode!=='text';$('#searchBox').hidden=S.mode!=='search';$('#go').hidden=S.mode==='search';renderResults();
+  $('#keyHint').innerHTML=S.key?'Model: <b>'+esc(S.model)+'</b>':'Pehle ⚙ Key me apni Gemini API key daalo (free milti hai).';
+  const r=$('#recent');
+  r.innerHTML=S.hist.length?S.hist.map(h=>`<div class="rec" data-id="${h.id}"><div style="flex:1;min-width:0"><b>${esc(h.title||'Untitled')}</b><small>${h.lang==='Hindi'?'हिंदी':'English'} · ${new Date(h.created).toLocaleDateString()}</small></div><button class="x" data-del="${h.id}" aria-label="Delete">✕</button></div>`).join(''):'<div class="empty">Abhi koi handbook nahi. Upar link daalo aur pehla bana lo.</div>'}
+function openReader(hb){S.cur=hb;hb.chat=hb.chat||[];S.err=null;show('reader');setTab('notes');renderReader()}
+function renderReader(){
+  const hb=S.cur;if(!hb)return;
+  $('#vid').innerHTML=(hb.vid?`<img src="https://img.youtube.com/vi/${hb.vid}/mqdefault.jpg" alt="" onerror="this.remove()">`:'')+`<div style="min-width:0"><b>${esc(hb.title||'Handbook ban raha hai…')}</b><small>${hb.lang==='Hindi'?'हिंदी':'English'}${hb.url?' · <a href="'+esc(hb.url)+'" target="_blank" rel="noopener" style="color:var(--mh)">Video kholo</a> · <a href="#" data-copy="'+esc(hb.url)+'" style="color:var(--mh)">Copy link</a>':' · Transcript se'}</small></div>`;
+  $('#trBtn').textContent=hb.lang==='Hindi'?'Translate to English':'हिंदी me translate';
+  $('#trBtn').hidden=!hb.md||S.busy;
+  renderStatus();renderNotes();renderChat();if(S.tab==='pdf')renderPaper()}
+function renderNotes(){const hb=S.cur;if(!hb)return;$('#notes').innerHTML=hb.md?md2html(hb.md):''}
+function renderStatus(){
+  const el=$('#status');let h='';
+  if(S.err)h+=`<div class="err"><p>⚠️ ${esc(S.err.msg)}</p><div class="row">${S.err.hint?`<button class="ghost" data-act="${S.err.hint}">${S.err.hint==='key'?'API key badlo':'Transcript se banao'}</button>`:''}<button class="ghost" data-act="retry">Dobara try karo</button></div></div>`;
+  if(S.busy&&S.tab!=='chat'){const s=Math.floor((Date.now()-S.t0)/1000);h+=`<div class="bar"></div><p class="stat">Handbook ban raha hai… ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · app khula rakho. Lambi lectures me kuch minute lagte hain.${S.note?'<br><b>'+esc(S.note)+'</b>':''}</p>`}
+  el.innerHTML=h}
+function setBusy(b){S.busy=b;$('#stop').hidden=!b;clearInterval(S.tick);if(b){S.t0=Date.now();S.tick=setInterval(renderStatus,1000)}renderStatus();$('#trBtn').hidden=b||!S.cur?.md}
+function setTab(t){S.tab=t;$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$('#pNotes').hidden=t!=='notes';$('#pChat').hidden=t!=='chat';$('#pPdf').hidden=t!=='pdf';if(t==='pdf')renderPaper();if(t==='chat')renderChat()}
+function renderPaper(){renderThemes();$('#paper').innerHTML=S.cur?.md?md2html(S.cur.md):'<p>Pehle notes ban jaane do.</p>'}
+
+/* ---------- build ---------- */
+function parseYT(u){try{const x=new URL(/^https?:/i.test(u)?u:'https://'+u);let id='';
+  if(x.hostname.includes('youtu.be'))id=x.pathname.slice(1);
+  else if(x.hostname.includes('youtube.com'))id=x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|live|embed)\/([^/?]+)/)||[])[1]||'';
+  return /^[\w-]{11}$/.test(id)?id:''}catch{return ''}}
+const titleOf=md=>((md||'').match(/^#\s+(.+)$/m)||[])[1]?.replace(/[*_`]/g,'').trim();
+function persist(hb){
+  const i=S.hist.findIndex(h=>h.id===hb.id);if(i<0)S.hist.unshift(hb);else S.hist[i]=hb;
+  S.hist=S.hist.slice(0,30);
+  store.set('nm_hist',S.hist.map(h=>({...h,chat:(h.chat||[]).filter(m=>!m.err&&m.text).map(({role,text})=>({role,text}))})))}
+function schedule(hb){if(S.raf)return;S.raf=setTimeout(()=>{S.raf=0;if(S.cur===hb)renderNotes()},250)}
+
+async function runBuild(hb,contents,sys){
+  S.err=null;setBusy(true);renderReader();
+  try{
+    const full=await gemini(contents,sys,t=>{hb.md=t;schedule(hb)});
+    hb.md=full;hb.title=titleOf(full)||hb.title;persist(hb);
+  }catch(e){
+    if(e.name==='AbortError'){if(hb.md){hb.title=titleOf(hb.md)||hb.title;persist(hb)}toast('Rok diya')}
+    else{
+      const m=e.message||'Kuch galat hua';let hint='';
+      if(/API key|API_KEY|permission|403|401/i.test(m)||e.status===400&&/key/i.test(m))hint='key';
+      else if(hb.url)hint='text';
+      let msg=m;
+      if(e.status===429)msg='Limit/quota khatam ho gayi (retry aur lighter model bhi try kiya). Thodi der baad ya kal try karo, ya lambi lecture ke liye Transcript paste use karo. ('+m.slice(0,140)+')';
+      S.err={msg,hint,hb}}
+  }finally{setBusy(false);clearTimeout(S.raf);S.raf=0;if(S.cur===hb)renderReader()}}
+
+async function generate(direct){
+  if(S.busy)return;
+  if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');
+  let parts,url='',vid='';
+  if(typeof direct==='string'||S.mode==='link'){
+    vid=typeof direct==='string'?direct:parseYT($('#link').value.trim());if(!vid)return toast('Sahi YouTube link daalo');
+    url='https://www.youtube.com/watch?v='+vid;
+    const hit=S.hist.find(h=>h.url===url&&h.lang===S.lang);if(hit){openReader(hit);toast('Saved handbook khola');return}
+    parts=[{fileData:{fileUri:url}},{text:NOTES_USER}];
+  }else{
+    const t=$('#tr').value.trim();if(t.length<200)return toast('Transcript bahut chhota hai, poora paste karo');
+    parts=[{text:NOTES_USER+'\n\nLECTURE TRANSCRIPT:\n'+t}];
+  }
+  const hb={id:uid(),url,vid,lang:S.lang,title:'',md:'',created:Date.now(),chat:[],src:parts};
+  openReader(hb);await runBuild(hb,[{role:'user',parts}],NOTES_SYS(S.lang));
+}
+async function translate(){
+  const hb=S.cur;if(!hb?.md||S.busy)return;
+  const to=hb.lang==='Hindi'?'English':'Hindi';
+  const hit=hb.url&&S.hist.find(h=>h.url===hb.url&&h.lang===to);if(hit){openReader(hit);return}
+  const nb={id:uid(),url:hb.url,vid:hb.vid,lang:to,title:'',md:'',created:Date.now(),chat:[]};
+  openReader(nb);
+  const how=to==='Hindi'?'simple Hindi (Devanagari; keep technical terms in English)':'simple English';
+  await runBuild(nb,[{role:'user',parts:[{text:`Translate this study handbook into ${how}. Keep the exact Markdown structure, headings, tables and order. Output only the translation.\n\n`+hb.md}]}],'You are a precise translator of study notes.\n\n'+FMT);
+}
+
+/* ---------- chat ---------- */
+function renderChat(){
+  const hb=S.cur;if(!hb)return;const box=$('#msgs');
+  box.innerHTML=hb.chat.length?hb.chat.map(m=>m.role==='user'
+    ?`<div class="m u">${m.img?`<img src="${m.img}" alt="">`:''}${esc(m.text||'')}</div>`
+    :`<div class="m b md">${m.text?(m.err?esc(m.text):md2html(m.text)):'<span class="stat">Soch raha hoon…</span>'}</div>`).join('')
+    :'<div class="empty">Notes ke baare me kuch bhi pucho: kisi section ko expand karwao, example maango, sawaal solve karwao, ya apni copy / question paper ki photo bhejo.</div>';
+  $('#chips').innerHTML=[['Simple me samjhao','Explain the hardest topic in these notes in very simple words with an example.'],['Quiz me','Quiz me with 5 MCQs from these notes, one at a time. Wait for my answer.'],['Important questions','List the 10 most important exam questions from these notes.'],['Flashcards','Make 15 flashcards (Question → Answer) from these notes.']].map(([a,b])=>`<button data-p="${esc(b)}">${a}</button>`).join('');
+  if(S.tab==='chat')requestAnimationFrame(()=>$('.composer').scrollIntoView({block:'end'}))}
+async function ask(text){
+  const hb=S.cur;text=(text||'').trim();if(!hb||S.busy||(!text&&!S.img))return;
+  if(!hb.md)return toast('Pehle notes ban jaane do');
+  if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');
+  hb.chat.push({role:'user',text,img:S.img});S.img=null;prevImg();$('#q').value='';autoGrow();
+  const bot={role:'model',text:''};hb.chat.push(bot);renderChat();
+  const hist=hb.chat.slice(0,-1).filter(m=>!m.err&&(m.text||m.img));
+  const contents=[{role:'user',parts:[{text:'STUDY HANDBOOK:\n\n'+hb.md}]},{role:'model',parts:[{text:'Samajh gaya. Pucho.'}]},
+    ...hist.map(m=>({role:m.role,parts:[...(m.img?[{inlineData:{mimeType:'image/jpeg',data:m.img.split(',')[1]}}]:[]),{text:m.text||'Is image ko dekho aur madad karo.'}]}))];
+  setBusy(true);
+  try{bot.text=await gemini(contents,CHAT_SYS(hb.lang),t=>{bot.text=t;renderChat()});persist(hb)}
+  catch(e){if(e.name==='AbortError'){if(!bot.text){hb.chat.splice(hb.chat.indexOf(bot),1)}}else{bot.text='⚠️ '+e.message;bot.err=1}}
+  finally{setBusy(false);renderChat()}}
+function fileToJpeg(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=u})}
+function prevImg(){const p=$('#prev');p.hidden=!S.img;p.innerHTML=S.img?`<img src="${S.img}" alt=""><button class="ghost" id="rmImg">Hatao</button>`:''}
+function autoGrow(){const q=$('#q');q.style.height='auto';q.style.height=Math.min(q.scrollHeight,120)+'px'}
+
+/* ---------- youtube search ---------- */
+async function copyText(t){
+  let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch{
+    try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch{}}
+  toast(ok?'Link copy ho gaya':'Copy nahi hua, link manually select karo')}
+const decEnt=x=>{const t=document.createElement('textarea');t.innerHTML=x||'';return t.value};
+function fmtDur(iso){const m=/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso||'');if(!m)return '';const h=+m[1]||0,mi=+m[2]||0,sec=+m[3]||0;return (h?h+':'+String(mi).padStart(2,'0'):mi)+':'+String(sec).padStart(2,'0')}
+function fmtViews(n){n=+n;if(!n)return '';return n>=1e6?(n/1e6).toFixed(1)+'M views':n>=1e3?Math.round(n/1e3)+'K views':n+' views'}
+async function searchYT(q){
+  const long=$('#longOnly').checked;
+  const u='https://www.googleapis.com/youtube/v3/search?'+new URLSearchParams({part:'snippet',type:'video',maxResults:'12',q,relevanceLanguage:S.lang==='Hindi'?'hi':'en',safeSearch:'moderate',...(long?{videoDuration:'long'}:{}),key:S.ykey});
+  const r=await fetch(u),j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error?.message||('YouTube API '+r.status));
+  const items=(j.items||[]).filter(x=>x.id?.videoId).map(x=>({id:x.id.videoId,title:decEnt(x.snippet.title),channel:decEnt(x.snippet.channelTitle)}));
+  if(items.length){
+    try{const d=await (await fetch('https://www.googleapis.com/youtube/v3/videos?'+new URLSearchParams({part:'contentDetails,statistics',id:items.map(i=>i.id).join(','),key:S.ykey}))).json();
+      const m={};(d.items||[]).forEach(v=>m[v.id]=v);
+      items.forEach(i=>{const v=m[i.id];if(v){i.dur=fmtDur(v.contentDetails?.duration);i.views=fmtViews(v.statistics?.viewCount)}})}catch{}}
+  return items}
+async function oembed(id){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
+  try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id),{signal:c.signal});
+    if(r.ok){const j=await r.json();return {ok:true,title:j.title,channel:j.author_name}}
+    return {dead:r.status===404}}
+  catch{return {}}finally{clearTimeout(t)}}
+async function searchGemini(q){
+  const lang=S.lang==='Hindi'?'Hindi':'English',long=$('#longOnly').checked;
+  const prompt=`Use Google Search to find up to 10 real YouTube videos for this study topic: "${q}". Prefer ${lang}-language ${long?'full-length lectures (20+ minutes)':'lectures and explanations'} from reputable educators. Return ONLY a JSON array (no markdown, no commentary) of objects {"title":"","channel":"","url":""}. Each url must be a full https://www.youtube.com/watch?v=... link that actually appeared in the search results. Never invent videos.`;
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},
+    body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:.2}})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error?.message||('Gemini '+r.status));
+  const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+  let items=[];try{const m=txt.match(/\[[\s\S]*\]/);if(m)items=JSON.parse(m[0])}catch{}
+  items=(Array.isArray(items)?items:[]).map(x=>({id:parseYT(String(x&&x.url||'')),title:String(x&&x.title||''),channel:String(x&&x.channel||'')}));
+  if(!items.some(x=>x.id)){items=[...new Set([...txt.matchAll(/(?:v=|youtu\.be\/)([\w-]{11})/g)].map(m=>m[1]))].map(id=>({id,title:'',channel:''}))}
+  const seen=new Set();items=items.filter(x=>x.id&&!seen.has(x.id)&&seen.add(x.id)).slice(0,10);
+  const ver=await Promise.all(items.map(x=>oembed(x.id)));
+  const out=[];
+  items.forEach((x,i)=>{const v=ver[i];if(v.dead)return;if(v.ok){x.title=v.title;x.channel=v.channel}if(!x.title)x.title='YouTube video';out.push(x)});
+  return out}
+let sSeq=0;
+async function doSearch(){
+  const q=$('#sq').value.trim();if(!q)return;
+  const direct=parseYT(q);
+  if(direct){S.mode='link';$('#link').value='https://www.youtube.com/watch?v='+direct;renderHome();toast('Ye to link hai, seedha Notes banao dabao');return}
+  if(!S.key&&!S.ykey)return openSettings('Search ke liye Gemini API key chahiye.');
+  const my=++sSeq;S.q=q;S.results=[];S.sErr='';S.sNote='';S.searching=true;renderResults();
+  try{
+    let res;
+    if(S.ykey){try{res=await searchYT(q)}catch(e){if(!S.key)throw e;S.sNote='YouTube API se search nahi hua ('+String(e.message).slice(0,90)+'). Gemini search use hua.'}}
+    if(!res)res=await searchGemini(q);
+    if(my!==sSeq)return;
+    S.results=res;if(!res.length)S.sErr='Koi video nahi mila. Doosra keyword try karo.';
+  }catch(e){if(my!==sSeq)return;S.sErr=e.message||'Search fail ho gaya'}
+  finally{if(my===sSeq){S.searching=false;renderResults()}}}
+function renderResults(){
+  const el=$('#results');if(!el)return;let h='';
+  if(S.searching)h='<div class="bar"></div><p class="stat">YouTube me dhundh raha hoon…</p>';
+  else{
+    if(S.sNote)h+=`<p class="hint">${esc(S.sNote)}</p>`;
+    if(S.sErr)h+=`<div class="err"><p>${esc(S.sErr)}</p></div>`;
+    h+=S.results.map(v=>`<div class="res" data-id="${v.id}"><a class="rth" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy">${v.dur?`<span>${v.dur}</span>`:''}</a><div class="rin"><b>${esc(v.title)}</b><small>${esc([v.channel,v.views].filter(Boolean).join(' · '))}</small><div class="ra"><button class="btn pri sm" data-act="notes">Notes banao</button><button class="ghost" data-act="copy">Copy link</button></div></div></div>`).join('');
+    if(!S.results.length&&!S.sErr&&!S.q)h='<p class="hint">Topic likho (jaise "Krebs cycle Hindi") aur result se seedha notes banao ya link copy karo.</p>'}
+  el.innerHTML=h}
+
+/* ---------- settings ---------- */
+function openSettings(msg){$('#key').value=S.key;$('#ykey').value=S.ykey;$('#model').value=S.model;if(msg)$('#setMsg').textContent=msg;$('#setM').classList.add('show')}
+
+/* ---------- events ---------- */
+$('#logo').onclick=goHome;$('#hBtn').onclick=()=>{if(!$('#reader').hidden)goHome();else $('#recent').scrollIntoView({behavior:'smooth'})};
+$('#sBtn').onclick=()=>openSettings();
+$('#setM').onclick=e=>{if(e.target.id==='setM')e.currentTarget.classList.remove('show')};
+$('#saveSet').onclick=()=>{S.key=$('#key').value.trim();S.model=$('#model').value.trim()||'gemini-flash-latest';store.set('nm_key',S.key);store.set('nm_model',S.model);S.ykey=$('#ykey').value.trim();store.set('nm_ykey',S.ykey);$('#setM').classList.remove('show');renderHome();toast('Save ho gaya')};
+$('#wipe').onclick=()=>{if(confirm('Key, saare handbooks aur chats hata doon?')){['nm_key','nm_model','nm_lang','nm_hist','nm_ykey','nm_theme'].forEach(k=>localStorage.removeItem(k));S.key='';S.ykey='';S.hist=[];S.cur=null;$('#setM').classList.remove('show');renderHome();show('home')}};
+$('#modeSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mode=b.dataset.m;renderHome()};
+$('#langSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;store.set('nm_lang',S.lang);renderHome()};
+$('#go').onclick=()=>generate();
+$('#link').addEventListener('keydown',e=>{if(e.key==='Enter')generate()});
+$('#recent').onclick=e=>{const d=e.target.closest('[data-del]');if(d){e.stopPropagation();if(confirm('Ye handbook delete karun?')){S.hist=S.hist.filter(h=>h.id!==d.dataset.del);store.set('nm_hist',S.hist);renderHome()}return}
+  const r=e.target.closest('.rec');if(r){const hb=S.hist.find(h=>h.id===r.dataset.id);if(hb)openReader(hb)}};
+$('#back').onclick=goHome;
+$('#stop').onclick=()=>S.ctrl?.abort();
+$('#trBtn').onclick=translate;
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t);renderStatus()};
+$('#status').onclick=e=>{const a=e.target.closest('[data-act]')?.dataset.act;if(!a)return;
+  if(a==='key')return openSettings();
+  if(a==='text'){const hb=S.err.hb;S.err=null;S.mode='text';S.lang=hb.lang;renderHome();show('home');toast('Transcript paste karke dobara try karo');return}
+  if(a==='retry'){const hb=S.err.hb;if(hb.src){hb.md='';runBuild(hb,[{role:'user',parts:hb.src}],NOTES_SYS(hb.lang))}else{S.err=null;renderStatus()}}};
+$('#themes').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;store.set('nm_theme',S.theme);renderThemes()};
+$('#dl').onclick=()=>{const hb=S.cur;if(!hb?.md)return toast('Notes abhi ready nahi hain');$('#printArea').innerHTML=md2html(hb.md);const t=document.title;document.title=(hb.title||'Notes').replace(/[\\/:*?"<>|]/g,'').slice(0,80);window.onafterprint=()=>{document.title=t};renderThemes();Promise.resolve(document.fonts&&document.fonts.ready).then(()=>setTimeout(()=>window.print(),80))};
+$('#send').onclick=()=>ask($('#q').value);
+$('#q').addEventListener('input',autoGrow);
+$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&matchMedia('(hover:hover)').matches){e.preventDefault();ask($('#q').value)}});
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)ask(b.dataset.p)};
+$('#attach').onclick=()=>$('#file').click();
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{S.img=await fileToJpeg(f);prevImg()}catch{toast('Image read nahi hui')}};
+$('#prev').onclick=e=>{if(e.target.id==='rmImg'){S.img=null;prevImg()}};
+
+$('#sgo').onclick=doSearch;
+$('#sq').addEventListener('keydown',e=>{if(e.key==='Enter')doSearch()});
+$('#results').onclick=e=>{const b=e.target.closest('[data-act]'),row=e.target.closest('.res');if(!b||!row)return;const id=row.dataset.id,url='https://www.youtube.com/watch?v='+id;
+  if(b.dataset.act==='copy')copyText(url);
+  if(b.dataset.act==='notes'){$('#link').value=url;generate(id)}};
+$('#pasteBtn').onclick=async()=>{try{const t=(await navigator.clipboard.readText()).trim();if(t){$('#link').value=t;if(!parseYT(t))toast('Ye YouTube link nahi lag raha')}}catch{toast('Clipboard allow karo ya link manually paste karo')}};
+$('#vid').onclick=e=>{const c=e.target.closest('[data-copy]');if(c){e.preventDefault();copyText(c.dataset.copy)}};
+
+renderHome();show('home');
+if(!S.key)setTimeout(()=>openSettings(),400);
+</script>
+</body>
+</html>
