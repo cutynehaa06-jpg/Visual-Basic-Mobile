@@ -252,6 +252,8 @@ input:focus,textarea:focus{border-color:var(--ink)}
 }
 
 /* chat screen */
+html,body{overscroll-behavior-y:contain}
+.warn{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px}
 body.kb #bnav{display:none}
 body.kb #composer{bottom:calc(env(safe-area-inset-bottom) + 10px)}
 body.kb #cbar{bottom:calc(env(safe-area-inset-bottom) + 78px)}
@@ -333,10 +335,12 @@ body.kb #pop{bottom:calc(env(safe-area-inset-bottom) + 74px)}
 <div id="fade"></div>
 <div id="cbar"></div>
 <div id="composer" hidden>
-  <button class="rb" id="plus" data-i="plus" aria-label="Options"></button>
-  <input id="link" placeholder="Link ya topic daalo" enterkeyhint="send" autocomplete="off" autocapitalize="off">
-  <button class="rb" id="mic" data-i="mic" aria-label="Dictate"></button>
-  <button class="rb dark" id="vbtn" aria-label="Voice"></button>
+  <form id="cform" action="javascript:void(0)" autocomplete="off" style="display:contents">
+    <button type="button" class="rb" id="plus" data-i="plus" aria-label="Options"></button>
+    <input id="link" placeholder="Link ya topic daalo" enterkeyhint="send" autocomplete="off" autocapitalize="off">
+    <button type="button" class="rb" id="mic" data-i="mic" aria-label="Dictate"></button>
+    <button type="button" class="rb dark" id="vbtn" aria-label="Voice"></button>
+  </form>
 </div>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="popBack" hidden></div>
@@ -462,25 +466,26 @@ async function geminiOnce(model,contents,system,onText){
     headers:{'Content-Type':'application/json','x-goog-api-key':S.key},
     body:JSON.stringify({contents,systemInstruction:{parts:[{text:system}]},generationConfig:{temperature:.4,maxOutputTokens:32768}})});
   if(!r.ok){let m='Error '+r.status;try{const j=await r.json();m=j.error?.message||m}catch{}const e=new Error(m);e.status=r.status;throw e}
-  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='',block='';
+  const rd=r.body.getReader(),dec=new TextDecoder();let buf='',out='',block='',fin='';
   for(;;){
     const {done,value}=await rd.read();if(done)break;
     buf+=dec.decode(value,{stream:true});let i;
     while((i=buf.indexOf('\n'))>=0){
       const line=buf.slice(0,i).trim();buf=buf.slice(i+1);
       if(!line.startsWith('data:'))continue;const d=line.slice(5).trim();if(!d||d==='[DONE]')continue;
-      try{const j=JSON.parse(d);const c=j.candidates?.[0];if(c?.finishReason&&c.finishReason!=='STOP'&&c.finishReason!=='MAX_TOKENS')block=c.finishReason;
+      try{const j=JSON.parse(d);const c=j.candidates?.[0];if(c?.finishReason){fin=c.finishReason;if(fin!=='STOP'&&fin!=='MAX_TOKENS')block=fin}
         for(const p of c?.content?.parts||[])if(p.text&&!p.thought)out+=p.text;
         if(j.promptFeedback?.blockReason)block=j.promptFeedback.blockReason;
         onText&&onText(out)}catch{}
     }
   }
+  S.lastFinish=fin;
   if(!out)throw new Error(block?('Gemini ne response block kiya: '+block):'Khaali response aaya. Video private, region-locked ya bahut lamba ho sakta hai.');
   return out}
 
 const sleep=(ms,sig)=>new Promise((res,rej)=>{const t=setTimeout(res,ms);sig.addEventListener('abort',()=>{clearTimeout(t);rej(new DOMException('Aborted','AbortError'))},{once:true})});
 async function gemini(contents,system,onText){
-  S.ctrl=new AbortController();
+  S.ctrl=new AbortController();S.lastFinish='';
   const models=[S.model];if(!/lite/i.test(S.model))models.push('gemini-flash-lite-latest');
   let last;
   for(let m=0;m<models.length;m++){
@@ -571,6 +576,7 @@ const titleOf=md=>((md||'').match(/^#\s+(.+)$/m)||[])[1]?.replace(/[*_`]/g,'').t
 function persist(hb){
   if(S.priv)return;
   const i=S.hist.findIndex(h=>h.id===hb.id);if(i<0)S.hist.unshift(hb);else S.hist[i]=hb;
+  if(!hb.partial&&hb.url)S.hist=S.hist.filter(h=>!(h.partial&&h.id!==hb.id&&h.url===hb.url&&h.lang===hb.lang));
   S.hist=S.hist.slice(0,30);
   store.set('nm_hist',S.hist.map(h=>({...h,src:undefined,chat:(h.chat||[]).filter(m=>!m.err&&m.text).map(({role,text})=>({role,text}))})))}
 function fileToJpeg(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=u})}
@@ -653,7 +659,7 @@ function show(v){
   if(v==='library')renderLists();
   if(v==='themes')renderThemeGrid();
   if(v!=='home')scrollTo(0,0)}
-function listHTML(arr,none){return arr.length?arr.map(h=>`<div class="rec" data-id="${h.id}"><div style="flex:1;min-width:0"><b>${esc(h.title||'Untitled')}</b><small>${h.lang==='Hindi'?'हिंदी':'English'} · ${new Date(h.created).toLocaleDateString()}</small></div><button class="x" data-del="${h.id}" aria-label="Delete">✕</button></div>`).join(''):`<div class="empty">${none}</div>`}
+function listHTML(arr,none){return arr.length?arr.map(h=>`<div class="rec" data-id="${h.id}"><div style="flex:1;min-width:0"><b>${esc(h.title||'Untitled')}</b><small>${h.lang==='Hindi'?'हिंदी':'English'} · ${new Date(h.created).toLocaleDateString()}${h.partial?' · adhura':''}</small></div><button class="x" data-del="${h.id}" aria-label="Delete">✕</button></div>`).join(''):`<div class="empty">${none}</div>`}
 function renderLists(){
   const q=($('#lq').value||'').trim().toLowerCase();
   $('#recent').innerHTML=listHTML(S.hist.filter(h=>!q||(h.title||'').toLowerCase().includes(q)),q?'Kuch nahi mila.':'Abhi koi handbook nahi. Home par link paste karke pehla bana lo.');
@@ -680,13 +686,34 @@ function pushMsg(m,quiet){
   const el=document.createElement('div');el.id='m'+m.id;el.className='msg '+(m.t==='user'?'user':'bot');
   $('#chatlog').appendChild(el);syncEmpty();paintMsg(m,{noScroll:true});
   if(!quiet){scrollBottom();requestAnimationFrame(scrollBottom)}
-  renderCbar();updVoice();return m}
+  renderCbar();updVoice();scheduleSave();return m}
 function paintMsg(m,o){
   const el=document.getElementById('m'+m.id);if(!el)return;
   const near=nearBottom();
   el.innerHTML=msgHTML(m);
   if(near&&!(o&&o.noScroll)&&m.t!=='user')scrollBottom()}
-function schedulePaint(m){if(m._p)return;m._p=setTimeout(()=>{m._p=0;paintMsg(m)},200)}
+function schedulePaint(m){
+  if(m._p)return;
+  const d=Math.min(1500,Math.max(200,(S.lastPaintMs||0)*3));   // slow phones paint less often
+  m._p=setTimeout(()=>{m._p=0;const t0=performance.now();(m.t==='notes'&&m.loading?streamPaint:paintMsg)(m);S.lastPaintMs=performance.now()-t0;scheduleSave()},d)}
+function splitBlocks(md){
+  const out=[];let cur=[],fence=false;
+  for(const l of md.split('\n')){
+    if(/^```/.test(l))fence=!fence;
+    if(!fence&&!l.trim()){if(cur.length){out.push(cur.join('\n'));cur=[]}}else cur.push(l)}
+  if(cur.length)out.push(cur.join('\n'));return out}
+function streamPaint(m){
+  const el=document.getElementById('m'+m.id);if(!el)return;
+  const nm=el.querySelector('.nm');if(!nm)return paintMsg(m);
+  const near=nearBottom(),blocks=splitBlocks(m.hb.md||''),prev=m._b||{src:[],cnt:[]};
+  let d=0;while(d<prev.src.length&&d<blocks.length-1&&prev.src[d]===blocks[d])d++;
+  let keep=0;for(let i=0;i<d;i++)keep+=prev.cnt[i];
+  while(nm.children.length>keep)nm.lastElementChild.remove();
+  const src=prev.src.slice(0,d),cnt=prev.cnt.slice(0,d);
+  for(let i=d;i<blocks.length;i++){const before=nm.children.length;nm.insertAdjacentHTML('beforeend',md2html(blocks[i]));src.push(blocks[i]);cnt.push(nm.children.length-before)}
+  m._b={src,cnt};
+  const tb=el.querySelector('.vid b'),t=titleOf(m.hb.md);if(tb&&t)tb.textContent=t;
+  if(near)scrollBottom()}
 const TYPING='<span class="typing"><i></i><i></i><i></i></span>';
 function statusText(m){const s=Math.floor((Date.now()-(m.t0||Date.now()))/1000);return `Handbook ban raha hai… ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · lambi lectures me kuch minute lagte hain.${S.note?' '+S.note:''}`}
 function renderStatus(){const m=S.loadMsg;if(!m)return;const e=document.getElementById('st'+m.id);if(e)e.textContent=statusText(m)}
@@ -710,6 +737,7 @@ function notesHTML(m){
   if(m.loading)h+=`<div class="bar"></div><p class="stat" id="st${m.id}">${esc(statusText(m))}</p>`;
   if(m.err){const e=m.err;h+=`<div class="err"><p>⚠️ ${esc(e.msg)}</p><div class="row" style="justify-content:flex-start">${e.hint==='key'?'<button class="ghost" data-act="key">API key badlo</button>':''}${e.hint==='text'?'<button class="ghost" data-act="trtext">Transcript se banao</button>':''}${hb.src?'<button class="ghost" data-act="retry">Dobara try karo</button>':''}</div></div>`}
   if(hb.md)h+=`<div class="bt md nm">${md2html(hb.md)}</div>`;
+  if(hb.partial&&!m.loading&&hb.md)h+=`<div class="warn">⚠️ Notes adhure hain${hb.why==='limit'?' (token limit poori ho gayi)':hb.why==='stopped'?' (beech me ruk gaya)':''}.<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="ghost" data-act="continue">Aage likho</button>${hb.src?'<button class="ghost" data-act="retry">Dobara banao</button>':''}</div></div>`;
   if(!m.loading&&hb.md)h+=`<div class="acts"><button class="chipb" data-act="copynotes">${ICON.copy2}Copy notes</button>${hb.url?`<button class="chipb" data-act="copylink">${ICON.link}Copy link</button>`:''}<button class="chipb" data-act="translate">${ICON.trans}${hb.lang==='Hindi'?'English me':'हिंदी me'}</button><button class="chipb" data-act="pdf">${ICON.pdf}PDF</button></div>`;
   return h}
 function pdfHTML(m){
@@ -748,7 +776,7 @@ function submitComposer(){
   else if(S.searchMode||SEARCH_RE.test(text)||!hbNow)route='search';
   if(route==='search'){if(!S.key&&!S.ykey)return openSettings('Search ke liye Gemini API key chahiye.')}
   else if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');
-  $('#link').value='';S.img=null;
+  $('#link').value='';S.img=null;try{localStorage.removeItem(DKEY)}catch{}
   if(route==='notes'){pushMsg({t:'user',text});startNotes({vid})}
   else if(route==='transcript'){pushMsg({t:'user',text});startNotes({transcript:text})}
   else if(route==='search'){const q=text.replace(SEARCH_RE,'').trim()||text;S.searchMode=false;pushMsg({t:'user',text});runSearch(q)}
@@ -759,20 +787,24 @@ async function startNotes(o){
   let parts,url='',vid='';
   if(o.vid){
     vid=o.vid;url='https://www.youtube.com/watch?v='+vid;
-    const hit=S.hist.find(h=>h.url===url&&h.lang===S.lang);
+    const hit=S.hist.find(h=>h.url===url&&h.lang===S.lang&&!h.partial);
     if(hit){pushMsg({t:'notes',hb:hit,saved:true});return}
     parts=[{fileData:{fileUri:url}},{text:NOTES_USER}];
   }else parts=[{text:NOTES_USER+'\n\nLECTURE TRANSCRIPT:\n'+o.transcript}];
   const hb={id:uid(),url,vid,lang:S.lang,title:'',md:'',created:Date.now(),chat:[],src:parts};
   const m=pushMsg({t:'notes',hb,loading:true,t0:Date.now()});
   await runBuild(m,[{role:'user',parts}],NOTES_SYS(S.lang))}
-async function runBuild(m,contents,sys){
-  const hb=m.hb;m.err=null;m.loading=true;m.t0=Date.now();S.loadMsg=m;S.note='';setBusy(true);paintMsg(m);
+async function runBuild(m,contents,sys,base){
+  const hb=m.hb;base=base||'';m.err=null;m.loading=true;m.t0=Date.now();S.loadMsg=m;S.note='';m._b=null;setBusy(true);paintMsg(m);
+  const markPartial=why=>{hb.partial=true;hb.why=why};
   try{
-    const full=await gemini(contents,sys,t=>{hb.md=t;schedulePaint(m)});
-    hb.md=full;hb.title=titleOf(full)||hb.title;persist(hb);
+    const full=await gemini(contents,sys,t=>{hb.md=base+t;schedulePaint(m)});
+    hb.md=base+full;hb.title=titleOf(hb.md)||hb.title;
+    if(S.lastFinish&&S.lastFinish!=='STOP')markPartial(S.lastFinish==='MAX_TOKENS'?'limit':S.lastFinish);else{hb.partial=false;hb.why=''}
+    persist(hb);
   }catch(e){
-    if(e.name==='AbortError'){if(hb.md){hb.title=titleOf(hb.md)||hb.title;persist(hb)}else m.err={msg:'Rok diya gaya.'}}
+    if(hb.md){markPartial('stopped');hb.title=titleOf(hb.md)||hb.title;persist(hb)}
+    if(e.name==='AbortError'){if(!hb.md)m.err={msg:'Rok diya gaya.'}}
     else{
       const msg0=e.message||'Kuch galat hua';let hint='';
       if(/API key|API_KEY|permission|403|401/i.test(msg0)||(e.status===400&&/key/i.test(msg0)))hint='key';
@@ -781,13 +813,20 @@ async function runBuild(m,contents,sys){
       if(e.status===429)msg='Limit/quota khatam ho gayi (retry aur lighter model bhi try kiya). Thodi der baad ya kal try karo, ya lambi lecture ke liye Transcript paste use karo. ('+msg0.slice(0,140)+')';
       m.err={msg,hint}}
   }finally{
-    m.loading=false;S.loadMsg=null;S.note='';clearTimeout(m._p);m._p=0;setBusy(false);paintMsg(m)}}
-function retryBuild(m){const hb=m.hb;if(S.busy||!hb.src)return;hb.md='';runBuild(m,[{role:'user',parts:hb.src}],NOTES_SYS(hb.lang))}
+    m.loading=false;S.loadMsg=null;S.note='';clearTimeout(m._p);m._p=0;m._b=null;setBusy(false);paintMsg(m);scheduleSave()}}
+function continueBuild(m){
+  const hb=m.hb;if(S.busy||!hb.md)return;
+  const ask='The handbook above stopped before it was finished. Continue EXACTLY from where it stopped: do not repeat any earlier text, do not restart the title, keep the same structure and style. If the last line was cut off mid-sentence, continue that sentence directly. Complete every remaining section, including Quick Revision Summary, Important Terms and Practice Questions.';
+  const contents=(hb.src&&hb.src.length)?[{role:'user',parts:hb.src},{role:'model',parts:[{text:hb.md}]},{role:'user',parts:[{text:ask}]}]:[{role:'user',parts:[{text:'This is a partially written study handbook:\n\n'+hb.md+'\n\n'+ask}]}];
+  const tail=hb.md.replace(/[ \t]+$/,'');
+  const base=tail+(/\n$|[.!?।:)\]|*`>]$/.test(tail)?'\n\n':' ');
+  runBuild(m,contents,NOTES_SYS(hb.lang),base)}
+function retryBuild(m){const hb=m.hb;if(S.busy||!hb.src)return;hb.md='';hb.partial=false;runBuild(m,[{role:'user',parts:hb.src}],NOTES_SYS(hb.lang))}
 async function translateNote(m){
   const hb=m.hb;if(S.busy||!hb.md)return;
   const to=hb.lang==='Hindi'?'English':'Hindi';
   pushMsg({t:'user',text:to==='Hindi'?'हिंदी me translate karo':'Translate to English'});
-  const hit=hb.url&&S.hist.find(h=>h.url===hb.url&&h.lang===to);
+  const hit=hb.url&&S.hist.find(h=>h.url===hb.url&&h.lang===to&&!h.partial);
   if(hit){pushMsg({t:'notes',hb:hit,saved:true});return}
   const how=to==='Hindi'?'simple Hindi (Devanagari; keep technical terms in English)':'simple English';
   const parts=[{text:`Translate this study handbook into ${how}. Keep the exact Markdown structure, headings, tables and order. Output only the translation.\n\n`+hb.md}];
@@ -825,7 +864,7 @@ async function ask(text,img){
   }catch(e){
     if(e.name==='AbortError'){if(!bm.text){bm.text='Rok diya gaya.';bm.err=1}}
     else{bm.text=e.message||'Kuch galat hua';bm.err=1}
-  }finally{bm.loading=false;clearTimeout(bm._p);bm._p=0;setBusy(false);paintMsg(bm)}}
+  }finally{bm.loading=false;clearTimeout(bm._p);bm._p=0;setBusy(false);paintMsg(bm);scheduleSave()}}
 
 async function runSearch(q){
   const m=pushMsg({t:'search',q,items:[],loading:true});
@@ -842,12 +881,12 @@ async function runSearch(q){
     if(stopped)m.err='Search rok diya gaya.';
     else{m.items=res||[];if(!m.items.length)m.err='Koi video nahi mila. Doosra keyword try karo.'}
   }catch(e){if(!stopped)m.err=e.message||'Search fail ho gaya'}
-  finally{m.loading=false;S.stopFn=null;setBusy(false);paintMsg(m)}}
+  finally{m.loading=false;S.stopFn=null;setBusy(false);paintMsg(m);scheduleSave()}}
 
 function newChat(){
   if(!confirmLeave())return;
   S.thread=[];S.mid=0;$('#chatlog').innerHTML='';S.searchMode=false;S.img=null;
-  syncEmpty();renderCbar();updVoice();show('home');scrollTo(0,0)}
+  syncEmpty();renderCbar();updVoice();show('home');scrollTo(0,0);saveThread()}
 function loadHandbook(hb){
   if(!confirmLeave())return;
   closeUI();S.thread=[];S.mid=0;$('#chatlog').innerHTML='';S.searchMode=false;S.img=null;
@@ -856,11 +895,70 @@ function loadHandbook(hb){
   (hb.chat||[]).forEach(c=>pushMsg(c.role==='user'?{t:'user',text:c.text}:{t:'text',text:c.text},true));
   show('home');
   const el=document.getElementById('m'+nm.id);if(el)el.scrollIntoView({block:'start'});
-  renderCbar();updVoice()}
+  renderCbar();updVoice();scheduleSave()}
 function recClick(e){
   const d=e.target.closest('[data-del]');
   if(d){e.stopPropagation();if(confirm('Ye handbook delete karun?')){S.hist=S.hist.filter(h=>h.id!==d.dataset.del);store.set('nm_hist',S.hist);renderHome()}return}
   const r=e.target.closest('.rec');if(r){const hb=S.hist.find(h=>h.id===r.dataset.id);if(hb)loadHandbook(hb)}}
+
+/* ---------- keep the chat across reloads / tab kills ---------- */
+const TKEY='nm_thread',DKEY='nm_draft';
+function packThread(){
+  const out=[];
+  for(const m of S.thread){
+    if(m.t==='user')out.push({t:'user',text:(m.text||'').slice(0,2000)});
+    else if(m.t==='text')out.push({t:'text',text:m.text||'',err:m.err?1:0,cut:m.loading?1:0});
+    else if(m.t==='search')out.push({t:'search',q:m.q,items:m.items||[],err:m.err||'',note:m.note||'',cut:m.loading?1:0});
+    else if(m.t==='notes'){
+      const hb=m.hb;
+      if(!m.loading&&!m.err&&S.hist.some(h=>h.id===hb.id))out.push({t:'notes',hid:hb.id,saved:m.saved?1:0});
+      else out.push({t:'notes',cut:m.loading?1:0,err:m.err||null,hb:{...hb,src:JSON.stringify(hb.src||'').length<30000?hb.src:undefined}})}
+    else if(m.t==='pdf')out.push(S.hist.some(h=>h.id===m.hb.id)?{t:'pdf',hid:m.hb.id}:{t:'pdf',hb:m.hb})}
+  return out.slice(-40)}
+function saveThread(){
+  if(S.priv)return;
+  try{
+    if(!S.thread.length){localStorage.removeItem(TKEY);return}
+    let data=packThread(),str=JSON.stringify(data);
+    while(str.length>1500000&&data.length>2){data=data.slice(2);str=JSON.stringify(data)}
+    localStorage.setItem(TKEY,str)}catch{}}
+let _sv=0;
+function scheduleSave(){if(_sv||S.priv)return;_sv=setTimeout(()=>{_sv=0;saveThread()},4000)}
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveThread()});
+addEventListener('pagehide',saveThread);
+function restoreThread(){
+  const data=store.get(TKEY,null);if(!Array.isArray(data)||!data.length)return;
+  for(const d of data){
+    if(d.t==='user')pushMsg({t:'user',text:d.text},true);
+    else if(d.t==='text')pushMsg({t:'text',text:d.text||(d.cut?'Jawab beech me ruk gaya. Dobara pucho.':''),err:(d.err||d.cut)?1:0},true);
+    else if(d.t==='search')pushMsg({t:'search',q:d.q,items:d.items||[],err:d.err||(d.cut?'Search beech me ruk gaya. Dobara try karo.':''),note:d.note},true);
+    else if(d.t==='notes'){
+      const hb=d.hb||S.hist.find(h=>h.id===d.hid);if(!hb)continue;
+      const m={t:'notes',hb,saved:!!d.saved};
+      if(d.cut){if(hb.md){hb.partial=true;hb.why='stopped'}m.err={msg:'Page band ya reload hone se kaam beech me ruk gaya.'}}
+      else if(d.err)m.err=d.err;
+      pushMsg(m,true)}
+    else if(d.t==='pdf'){const hb=d.hb||S.hist.find(h=>h.id===d.hid);if(hb)pushMsg({t:'pdf',hb},true)}}
+  requestAnimationFrame(()=>scrollTo(0,document.documentElement.scrollHeight))}
+
+/* ---------- Android back button: close the top layer instead of leaving the site ---------- */
+const NAVG={installed:false,exitAt:0};
+function backClose(){
+  if($('#setM').classList.contains('show')){$('#setM').classList.remove('show');return 1}
+  if($('#trM').classList.contains('show')){$('#trM').classList.remove('show');return 1}
+  if($('#pop').classList.contains('show')||document.body.classList.contains('drawer')){closeUI();return 1}
+  if(S.nav!=='home'){show('home');return 1}
+  if(S.searchMode){setSearchMode(false);return 1}
+  return 0}
+function installBackGuard(){if(NAVG.installed)return;NAVG.installed=true;try{history.pushState({nmguard:1},'')}catch{}}
+addEventListener('popstate',()=>{
+  if(!NAVG.installed)return;
+  if(backClose()){history.pushState({nmguard:1},'');return}
+  const now=Date.now();
+  if(now-NAVG.exitAt<2200){NAVG.installed=false;history.back();return}   // second press within 2 s: really leave
+  NAVG.exitAt=now;history.pushState({nmguard:1},'');
+  toast(S.busy?'Kaam chal raha hai. Bahar jaane ke liye dobara back dabao.':'Bahar jaane ke liye dobara back dabao')});
+['pointerdown','keydown'].forEach(ev=>addEventListener(ev,installBackGuard,{once:true,passive:true,capture:true}));
 
 /* ---------- events ---------- */
 $('#chatlog').onclick=e=>{
@@ -880,6 +978,7 @@ $('#chatlog').onclick=e=>{
   if(act==='pth'){S.theme=b.dataset.th;store.set('nm_theme',S.theme);themeFonts(S.theme);return paintMsg(m)}
   if(act==='dl')return downloadPdf(m.hb,b);
   if(act==='retry')return retryBuild(m);
+  if(act==='continue')return continueBuild(m);
   if(act==='key')return openSettings();
   if(act==='trtext')return openTr()};
 $('#cbar').onclick=e=>{
@@ -888,10 +987,10 @@ $('#cbar').onclick=e=>{
   const p=e.target.closest('[data-p]');if(p){if(S.busy)return;if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');ask(p.dataset.p)}};
 $('#setM').onclick=e=>{if(e.target.id==='setM')e.currentTarget.classList.remove('show')};
 $('#saveSet').onclick=()=>{S.key=$('#key').value.trim();S.model=$('#model').value.trim()||'gemini-flash-latest';store.set('nm_key',S.key);store.set('nm_model',S.model);S.ykey=$('#ykey').value.trim();store.set('nm_ykey',S.ykey);$('#setM').classList.remove('show');renderHome();toast('Save ho gaya')};
-$('#wipe').onclick=()=>{if(confirm('Key, saare handbooks aur chats hata doon?')){['nm_key','nm_model','nm_lang','nm_hist','nm_ykey','nm_theme','nm_ui'].forEach(k=>localStorage.removeItem(k));S.key='';S.ykey='';S.hist=[];S.thread=[];$('#chatlog').innerHTML='';$('#setM').classList.remove('show');syncEmpty();renderHome();show('home')}};
+$('#wipe').onclick=()=>{if(confirm('Key, saare handbooks aur chats hata doon?')){['nm_key','nm_model','nm_lang','nm_hist','nm_ykey','nm_theme','nm_ui','nm_thread','nm_draft'].forEach(k=>localStorage.removeItem(k));S.key='';S.ykey='';S.hist=[];S.thread=[];$('#chatlog').innerHTML='';$('#setM').classList.remove('show');syncEmpty();renderHome();show('home')}};
 $$('.langSeg').forEach(el=>el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;store.set('nm_lang',S.lang);renderHome()});
-$('#link').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing)submitComposer()});
-$('#link').addEventListener('input',updVoice);
+$('#cform').addEventListener('submit',e=>{e.preventDefault();submitComposer()});
+$('#link').addEventListener('input',()=>{updVoice();if(S.priv)return;try{const v=$('#link').value;v?localStorage.setItem(DKEY,JSON.stringify(v)):localStorage.removeItem(DKEY)}catch{}});
 $('#link').addEventListener('focus',()=>document.body.classList.add('kb'));
 $('#link').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#link'))document.body.classList.remove('kb')},220));
 $('#recent').onclick=recClick;$('#dRecent').onclick=recClick;
@@ -907,7 +1006,7 @@ $('#dLib').onclick=()=>show('library');
 $('#dSet').onclick=()=>{closeUI();openSettings()};
 $('#tbSearch').onclick=()=>{show('library');setTimeout(()=>$('#lq').focus(),80)};
 $('#lq').addEventListener('input',renderLists);
-$('#ghost').onclick=()=>{S.priv=!S.priv;renderHome();toast(S.priv?'Private mode on: notes save nahi honge':'Private mode off')};
+$('#ghost').onclick=()=>{S.priv=!S.priv;if(S.priv){try{localStorage.removeItem(TKEY);localStorage.removeItem(DKEY)}catch{}}else saveThread();renderHome();toast(S.priv?'Private mode on: notes save nahi honge':'Private mode off')};
 $('#plus').onclick=()=>{const p=$('#pop'),on=!p.classList.contains('show');p.classList.toggle('show',on);$('#popBack').hidden=!on};
 $('#popBack').onclick=closeUI;
 $('#piImg').onclick=()=>{closeUI();$('#file').click()};
@@ -927,7 +1026,7 @@ $('#gcLink').onclick=()=>$('#link').focus();
 $('#gcSearch').onclick=()=>setSearchMode(true);
 $('#gcTr').onclick=openTr;
 
-applyUI();updVoice();renderHome();syncEmpty();renderCbar();show('home');
+applyUI();$('#link').value=store.get(DKEY,'')||'';updVoice();renderHome();syncEmpty();renderCbar();show('home');restoreThread();
 if(!S.key)setTimeout(()=>openSettings(),400);
 
 </script>
