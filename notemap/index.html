@@ -7,76 +7,66 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Notemap">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23141414'/%3E%3Cpath d='M32 12v40M12 32h40M17.8 17.8l28.4 28.4M46.2 17.8L17.8 46.2' stroke='%237c5cfc' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23141414'/%3E%3Cpath d='M90 34v112M34 90h112M50 50l80 80M130 50l-80 80' stroke='%237c5cfc' stroke-width='15' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="manifest" id="appManifest" href="data:application/manifest+json,%7B%22name%22%3A%22Notemap%20AI%22%2C%22short_name%22%3A%22Notemap%22%2C%22description%22%3A%22YouTube%20class%20se%20Notes%20PDF%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23efefef%22%2C%22theme_color%22%3A%22%237c5cfc%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20192%20192'%253E%253Crect%20width%3D'192'%20height%3D'192'%20rx%3D'44'%20fill%3D'%2523141414'%2F%253E%253Cpath%20d%3D'M96%2036v120M36%2096h120M54%2054l84%2084M138%2054l-84%2084'%20stroke%3D'%25237c5cfc'%20stroke-width%3D'16'%20stroke-linecap%3D'round'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%2C%22share_target%22%3A%7B%22action%22%3A%22.%22%2C%22method%22%3A%22GET%22%2C%22params%22%3A%7B%22title%22%3A%22title%22%2C%22text%22%3A%22text%22%2C%22url%22%3A%22url%22%7D%7D%7D">
 <script>try{var m=JSON.parse(localStorage.getItem('nm_ui'));document.documentElement.dataset.theme=(m==='dark'||(m!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light'}catch(e){}</script>
 <title>Notemap AI – YouTube class se Notes PDF</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"></noscript>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='white'/%3E%3Cpath d='M32 10v44M10 32h44M16.4 16.4l31.2 31.2M47.6 16.4L16.4 47.6' stroke='%237c5cfc' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
 <style>
-:root{--bg:#efefef;--s1:#fff;--s2:#f3f3f3;--s3:#e7e7e7;--bd:#e3e3e3;--tx:#1b1b1b;--mu:#636363;--ph:#595959;--ink:#141414;--ac:#141414;--ac2:#2e2e2e;--brand:#7c5cfc;--er:#c93535;
---mt:#262626;--mh:#6d28d9;--mq:#f5f3ff;--mb:#d4d4d8;--mth:#f1f0fb;
+:root{--bg:#efefef;--s1:#fff;--s2:#f3f3f3;--s3:#e7e7e7;--bd:#e3e3e3;--tx:#1b1b1b;--mu:#666666;--ink:#141414;--ac:#141414;--ac2:#2e2e2e;--brand:#7c5cfc;--er:#d14343;
+--ph:#666666;--mt:#262626;--mh:#6d28d9;--mq:#f5f3ff;--mb:#d4d4d8;--mth:#f1f0fb;
 --sheet:#fff;--btn:#fff;--segon:#fff;--nbc:#4a4a4a;--bd2:#dcdcdc;--onink:#fff;color-scheme:light}
-:root[data-theme=dark]{--bg:#121212;--s1:#1e1e1e;--s2:#2a2a2a;--s3:#353535;--bd:#363636;--tx:#ececec;--mu:#a8a8a8;--ph:#a8a8a8;--ink:#ececec;--ac:#ececec;--ac2:#cfcfcf;--brand:#9b82ff;--er:#f08080;
+:root[data-theme=dark]{--bg:#121212;--s1:#1e1e1e;--s2:#2a2a2a;--s3:#353535;--bd:#363636;--tx:#ececec;--mu:#a0a0a0;--ph:#a3a3a3;--ink:#ececec;--ac:#ececec;--ac2:#cfcfcf;--brand:#9b82ff;--er:#f08080;
 --mt:#e4e4e7;--mh:#a78bfa;--mq:rgba(139,92,246,.16);--mb:#46464e;--mth:#2b2b35;
 --sheet:#1e1e1e;--btn:#2b2b2b;--segon:#3b3b3b;--nbc:#bdbdbd;--bd2:#3d3d3d;--onink:#141414;color-scheme:dark}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);overscroll-behavior-y:contain}
-body{background:var(--bg);color:var(--tx);transition:background-color .25s,color .25s;font:15px/1.6 Inter,'Noto Sans Devanagari',system-ui,sans-serif;min-height:100vh;min-height:100dvh;overscroll-behavior-y:contain}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--tx);transition:background-color .25s,color .25s;font:15px/1.6 Inter,'Noto Sans Devanagari',system-ui,sans-serif;min-height:100vh;min-height:100dvh}
 button,input,textarea{font:inherit;color:inherit}
-button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 [hidden]{display:none!important}
 svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 svg.i.f{fill:currentColor;stroke:none}
 i[data-i]{font-style:normal;display:grid;place-items:center}
 .grow{flex:1}
-/* app shell */
-#topbar{position:fixed;z-index:30;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:860px;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 10px) 14px 10px;height:calc(env(safe-area-inset-top) + 68px);background:var(--bg)}
+/* app shell (home-screen layout) */
+#topbar{position:fixed;z-index:30;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:860px;display:flex;justify-content:space-between;align-items:flex-start;padding:calc(env(safe-area-inset-top) + 10px) 14px 0;height:calc(env(safe-area-inset-top) + 64px);background:var(--bg)}
 #topbar>*{pointer-events:auto}
-.cbtn{width:48px;height:48px;border-radius:50%;background:var(--btn);border:0;display:grid;place-items:center;color:var(--tx);cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
-.cbtn:active{transform:scale(.92)}
+.cbtn{width:44px;height:44px;border-radius:50%;background:var(--btn);border:0;display:grid;place-items:center;color:var(--tx);cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.cbtn:active{transform:scale(.9)}
 .cbtn.on{background:var(--ink);color:var(--onink)}
-.pair{display:flex;gap:4px}
-.pair .cbtn:first-child{border-radius:24px 10px 10px 24px}
-.pair .cbtn:last-child{border-radius:10px 24px 24px 10px}
-#shell{position:relative;max-width:860px;margin:calc(env(safe-area-inset-top) + 70px) auto 0;background:var(--sheet);border-radius:26px 26px 0 0;min-height:calc(100vh - env(safe-area-inset-top) - 70px);min-height:calc(100dvh - env(safe-area-inset-top) - 70px)}
-body.reading #topbar{display:none}
-body.reading #shell{margin-top:0;border-radius:0;min-height:100vh;min-height:100dvh}
-.pad{padding:18px 16px calc(150px + env(safe-area-inset-bottom))}
-body.reading .pad{padding:calc(14px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.pair{display:flex;gap:3px}
+.pair .cbtn:first-child{border-radius:22px 8px 8px 22px}
+.pair .cbtn:last-child{border-radius:8px 22px 22px 8px}
+#shell{position:relative;max-width:860px;margin:calc(env(safe-area-inset-top) + 68px) auto 0;background:var(--sheet);border-radius:26px 26px 0 0;min-height:calc(100vh - env(safe-area-inset-top) - 68px);min-height:calc(100dvh - env(safe-area-inset-top) - 68px)}
+.pad{padding:18px 16px calc(140px + env(safe-area-inset-bottom))}
 .vt{font-size:22px;font-weight:600;margin-bottom:12px;letter-spacing:-.01em}
-#home{display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top) - 70px);min-height:calc(100dvh - env(safe-area-inset-top) - 70px)}
-.greet{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px 20px 160px;text-align:center}
+#home{display:flex;flex-direction:column;min-height:calc(100vh - env(safe-area-inset-top) - 68px);min-height:calc(100dvh - env(safe-area-inset-top) - 68px)}
+.greet{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:0 20px calc(var(--nav-h) + var(--cmp-h) + 50px);text-align:center}
 .greet svg{width:40px;height:40px}
 .greet h1{font-size:22px;font-weight:400;letter-spacing:.035em;line-height:1.3}
-#gsub{color:var(--mu);font-size:13px;margin-top:-6px}
-#bnav{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:860px;display:flex;background:var(--sheet);padding:6px 10% calc(env(safe-area-inset-bottom) + 6px);border-top:1px solid var(--bd)}
-.nb{flex:1;display:grid;place-items:center;border:0;background:none;color:var(--nbc);cursor:pointer;min-height:56px;min-width:48px}
-.nb span{width:64px;height:42px;border-radius:21px;display:grid;place-items:center;transition:background .22s,transform .16s}
+#gsub{color:var(--mu);font-size:13px;margin-top:-8px}
+#bnav{position:fixed;z-index:25;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:860px;display:flex;background:var(--sheet);padding:6px 10% calc(env(safe-area-inset-bottom) + 6px)}
+.nb{flex:1;display:grid;place-items:center;border:0;background:none;color:var(--nbc);cursor:pointer;height:58px}
+.nb span{width:62px;height:40px;border-radius:20px;display:grid;place-items:center;transition:background .22s,transform .16s}
 .nb.on span{background:var(--s3);color:var(--tx)}
 .nb:active span{transform:scale(.93)}
-/* unified bottom dock: prevents chips from overlapping composer at any font scale */
-#dock{position:fixed;z-index:26;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:832px;bottom:calc(env(safe-area-inset-bottom) + 74px);display:flex;flex-direction:column;gap:8px;pointer-events:none}
-#dock>*{pointer-events:auto}
-#cbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
-#cbar::-webkit-scrollbar{display:none}
-#cbar:empty{display:none}
-#composer{background:var(--sheet);border:1px solid var(--bd2);border-radius:32px;padding:6px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 12px rgba(0,0,0,.07)}
-#composer input{flex:1;min-width:0;width:auto;border:0;background:none;outline:0;padding:10px 6px;font-size:16px;border-radius:0;min-height:48px}
-#composer input::placeholder{color:var(--ph);opacity:1}
-.rb{width:48px;height:48px;border-radius:50%;border:0;background:var(--s2);display:grid;place-items:center;cursor:pointer;color:var(--tx);flex:none;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
+#composer{position:fixed;z-index:26;left:50%;transform:translateX(-50%);width:calc(100% - 30px);max-width:830px;bottom:calc(var(--nav-h) + 12px);background:var(--sheet);border:1px solid var(--bd2);border-radius:30px;padding:8px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+#composer input{flex:1;min-width:0;width:auto;min-height:44px;border:0;background:none;outline:0;padding:8px 4px;font-size:16px;border-radius:0}
+#composer input::placeholder{color:var(--ph)}
+.rb{width:44px;height:44px;border-radius:50%;border:0;background:var(--s2);display:grid;place-items:center;cursor:pointer;color:var(--tx);flex:none;transition:transform .16s cubic-bezier(.2,.8,.2,1)}
 .rb:active{transform:scale(.9)}
 .rb.dark{background:var(--ink);color:var(--onink)}
 #composer.listening{border-color:var(--ink);animation:pulse 1.2s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(20,20,20,.08)}}
 @media(prefers-reduced-motion:reduce){#composer.listening{animation:none}}
 #popBack{position:fixed;inset:0;z-index:35}
-#pop{position:fixed;z-index:36;left:15px;bottom:calc(env(safe-area-inset-bottom) + 144px);width:min(300px,calc(100% - 30px));background:var(--sheet);border:1px solid var(--bd);border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.2);padding:6px;opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom left;pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 180px);max-height:calc(100dvh - 180px);overflow-y:auto}
+#pop{position:fixed;z-index:36;left:15px;bottom:calc(var(--nav-h) + 12px + var(--cmp-h) + 8px);width:min(300px,calc(100% - 30px));background:var(--sheet);border-radius:20px;box-shadow:0 10px 36px rgba(0,0,0,.2);padding:6px;opacity:0;transform:translateY(10px) scale(.97);transform-origin:bottom left;pointer-events:none;transition:opacity .18s,transform .22s cubic-bezier(.2,.8,.2,1)}
 #pop.show{opacity:1;transform:none;pointer-events:auto}
-.pi{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 12px;border:0;background:none;border-radius:13px;text-align:left;cursor:pointer;font-size:15px}
+.pi{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;border-radius:13px;text-align:left;cursor:pointer;font-size:15px}
 .pi:active{background:var(--s2)}
 .pi i{color:var(--nbc)}
 #dback{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
@@ -90,50 +80,41 @@ body.drawer #drawer{transform:none;visibility:visible;transition-delay:0s}
 #drawer .rec{border:0;margin:0;padding:10px 12px;border-radius:12px;background:none}
 #drawer .rec:active{background:var(--s2)}
 .thgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
-.thc{background:var(--sheet);border:2px solid var(--bd);border-radius:16px;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .16s;min-height:48px}
+.thc{background:var(--sheet);border:2px solid var(--bd);border-radius:16px;padding:8px;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .16s}
 .thc:active{transform:scale(.98)}
 .thc.on{border-color:var(--ink)}
 .thc b{font-size:13.5px;font-weight:600;padding:0 4px 2px}
 .thprev{height:190px;overflow:hidden;border-radius:10px;position:relative;border:1px solid var(--bd)}
 .thprev .paper{width:167%;transform:scale(.6);transform-origin:0 0;margin:0;box-shadow:none;border-radius:0;pointer-events:none}
-.ghost{background:var(--s2);border:1px solid var(--bd);border-radius:999px;min-height:48px;padding:10px 16px;font-size:13.5px;font-weight:500;cursor:pointer;color:var(--tx);display:inline-flex;align-items:center;justify-content:center}
+.ghost{background:var(--s2);border:1px solid var(--bd);border-radius:999px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;cursor:pointer;color:var(--tx)}
 .ghost:active{background:var(--s3)}
-.btn{border:0;border-radius:999px;min-height:48px;padding:12px 22px;font-weight:600;cursor:pointer;color:var(--onink);display:inline-flex;align-items:center;justify-content:center}
+.btn{border:0;border-radius:999px;min-height:48px;padding:0 22px;font-weight:600;cursor:pointer;color:var(--onink)}
 .pri{background:var(--ink)}
 .pri:disabled{opacity:.5}
-.hero{padding:6px 0 16px}
-.hero h1{font-size:clamp(24px,6vw,34px);line-height:1.2;font-weight:600;letter-spacing:-.02em}
-.hero p{color:var(--mu);margin-top:8px;max-width:560px}
-.card{background:var(--s1);border:1px solid var(--bd);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 input[type=text],input[type=password],input:not([type]),textarea{width:100%;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:13px 14px;outline:0;resize:vertical}
 input:focus,textarea:focus{border-color:var(--ink)}
-::placeholder{color:var(--ph);opacity:1}
-.masked-key{-webkit-text-security:disc;font-family:monospace}
+::placeholder{color:var(--ph)}
 .seg{display:inline-flex;background:var(--s2);border:1px solid var(--bd);border-radius:999px;padding:3px}
-.seg button{border:0;background:transparent;color:var(--mu);min-height:44px;padding:8px 14px;border-radius:999px;font-weight:500;cursor:pointer}
+.seg button{border:0;background:transparent;color:var(--mu);min-height:44px;padding:0 14px;border-radius:999px;font-weight:500;cursor:pointer}
 .seg .on{background:var(--segon);color:var(--tx);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .hint{font-size:13px;color:var(--mu)}
 .hint a{color:var(--mh)}
-.rec{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:10px 10px 10px 14px;margin-bottom:8px;cursor:pointer;min-height:56px}
+.rec{display:flex;align-items:center;gap:10px;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin-bottom:8px;cursor:pointer}
 .rec:active{background:var(--s2)}
 .rec b{display:block;font-weight:600;font-size:14px;line-height:1.35}
 .rec small{color:var(--mu);font-size:12px}
-.rec .x{background:none;border:0;color:var(--mu);font-size:18px;min-width:48px;min-height:48px;display:grid;place-items:center;cursor:pointer;border-radius:50%}
+.rec .x{background:none;border:0;color:var(--mu);font-size:18px;min-width:44px;min-height:44px;padding:0;cursor:pointer}
 .empty{color:var(--mu);font-size:14px;border:1px dashed var(--bd);border-radius:16px;padding:16px;text-align:center}
 /* reader */
-.topbar{display:flex;gap:8px;align-items:center;margin-bottom:12px}
 .vid{display:flex;gap:12px;background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:10px;margin-bottom:12px;align-items:center}
 .vid img{width:112px;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--s2);flex:none}
 .vid b{font-size:14.5px;line-height:1.35;display:block}
 .vid small{color:var(--mu);font-size:12px}
-.tabs{display:flex;background:var(--s1);border:1px solid var(--bd);border-radius:14px;padding:4px;margin-bottom:14px;position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:10;box-shadow:0 0 0 8px var(--s1)}
-.tabs button{flex:1;border:0;background:transparent;color:var(--mu);min-height:48px;padding:9px;border-radius:10px;font-weight:500;cursor:pointer}
-.tabs .on{background:var(--s3);color:var(--tx)}
 .bar{height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--brand),transparent);background-size:200% 100%;animation:sl 1.3s linear infinite;margin:6px 0 12px}
 @keyframes sl{to{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){.bar{animation:none;background:var(--brand)}}
-.stat{color:var(--mu);font-size:13px;margin-top:4px}
+.stat{color:var(--mu);font-size:13px}
 .err{background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.35);border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px}
 .err p{margin-bottom:10px;word-break:break-word}
 .err .row{justify-content:flex-start}
@@ -160,10 +141,19 @@ input:focus,textarea:focus{border-color:var(--ink)}
 .paper{background:#fff;border-radius:12px;padding:22px 18px;margin-top:12px;box-shadow:0 6px 24px rgba(0,0,0,.14)}
 .paper.md{font-size:14px}
 @media(min-width:700px){.paper{padding:40px 48px}}
+/* youtube search */
+.res{display:flex;gap:12px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:10px;margin-top:10px}
+.rth{position:relative;flex:none;width:128px;align-self:flex-start}
+.rth img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--s3);display:block}
+.rth span{position:absolute;right:5px;bottom:5px;background:rgba(0,0,0,.82);color:#fff;font-size:11px;padding:1px 6px;border-radius:5px}
+.rin{min-width:0;flex:1}
+.rin b{font-size:14px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rin small{color:var(--mu);font-size:12px;display:block;margin-top:2px}
+.ra{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.sm{min-height:44px;padding:0 16px;font-size:14px;border-radius:12px}
 /* pdf themes */
 .themes{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 6px;scrollbar-width:none}
-.themes::-webkit-scrollbar{display:none}
-.thb{flex:none;width:88px;min-height:48px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mu)}
+.thb{flex:none;width:86px;background:var(--s2);border:1px solid var(--bd);border-radius:14px;padding:8px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--mu)}
 .thb.on{border-color:var(--ink);color:var(--tx);background:var(--s3)}
 .sw{width:54px;height:68px;border-radius:6px;display:grid;place-items:center;font-style:normal;font-size:24px;color:#111;background:#fff}
 .sw-classic{font-family:Inter,sans-serif;font-weight:700;color:#6d28d9}
@@ -171,7 +161,7 @@ input:focus,textarea:focus{border-color:var(--ink)}
 .sw-color{font-family:Poppins,sans-serif;font-weight:600;color:#1e3a8a;background:linear-gradient(#dbeafe,#dbeafe) 0 6px/100% 22px no-repeat,#fff}
 .sw-book{font-family:Merriweather,serif;border-top:3px double #111;border-bottom:3px double #111}
 .sw-graph{font-family:'Patrick Hand',Kalam,sans-serif;color:#047857;background-color:#fcfffd;background-image:linear-gradient(#cfe8dc 1px,transparent 1px),linear-gradient(90deg,#cfe8dc 1px,transparent 1px);background-size:9px 9px}
-/* Notebook */
+/* Notebook: handwriting on ruled paper (30px grid keeps text on the lines) */
 .md.th-notebook{font-family:Kalam,'Noto Sans Devanagari',cursive;font-size:16px;line-height:30px;color:#1e2a5e;padding:30px 16px 30px 46px;background-color:#fffef8;background-image:linear-gradient(90deg,transparent 34px,#e57373 34px,#e57373 36px,transparent 36px),repeating-linear-gradient(to bottom,transparent 0,transparent 29px,#bcd3ee 29px,#bcd3ee 30px)}
 .md.th-notebook h1{font:700 40px/60px Caveat,Kalam,'Noto Sans Devanagari',cursive;margin:0 0 30px;padding:0;border:0;color:#b91c1c}
 .md.th-notebook h2{font:700 28px/30px Caveat,Kalam,'Noto Sans Devanagari',cursive;margin:30px 0 0;padding:0;border:0;color:#0f766e;text-decoration:underline wavy #f59e0b;text-underline-offset:4px}
@@ -219,16 +209,20 @@ input:focus,textarea:focus{border-color:var(--ink)}
 .md.th-graph blockquote{background:#fffbe6;border:2px dashed #f59e0b;border-radius:10px}
 .md.th-graph th{background:#d1fae5}
 .md.th-graph td{background:rgba(255,255,255,.85)}
+/* chat */
+.m{max-width:92%;border-radius:16px;padding:10px 14px;font-size:14.5px}
+.m.u{align-self:flex-end;background:linear-gradient(135deg,var(--ac),var(--ac2));color:var(--onink);white-space:pre-wrap}
+.m.b{align-self:flex-start;background:var(--s1);border:1px solid var(--bd)}
+.m img{max-width:200px;border-radius:10px;display:block;margin-bottom:6px}
+.composer{position:sticky;bottom:calc(84px + env(safe-area-inset-bottom));background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:8px;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{border:0;background:transparent;padding:9px 8px;resize:none;max-height:120px;flex:1}
 /* modal + toast */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
 .modal.show{display:flex}
-.sheet{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:18px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto}
-.sheet-hd{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sheet{background:var(--s1);border:1px solid var(--bd);border-radius:18px;padding:18px;width:100%;max-width:440px;display:flex;flex-direction:column;gap:12px}
 .sheet h3{font-size:17px}
 .sheet label{font-size:13px;color:var(--mu);display:block;margin-bottom:5px}
-.xbtn{width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:var(--mu);font-size:20px;cursor:pointer;display:grid;place-items:center;margin:-10px -10px -10px 0}
-.xbtn:active{background:var(--s2)}
-#toast{position:fixed;left:50%;bottom:calc(190px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--tx);color:var(--sheet);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
+#toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + var(--cmp-h) + 70px);transform:translate(-50%,20px);background:var(--tx);color:var(--sheet);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
 #toast.show{opacity:1;transform:translate(-50%,0)}
 #printArea{display:none}
 @media print{
@@ -238,13 +232,38 @@ input:focus,textarea:focus{border-color:var(--ink)}
  #printArea.th-classic{font-size:12.5px}
  @page{size:A4;margin:14mm}
 }
+
 /* chat screen */
+#topbar{transition:background-color .2s ease}
+#topbar::after{content:'';position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--sheet),transparent);opacity:0;transition:opacity .2s ease;pointer-events:none}
+body.scrolled #topbar{background:var(--sheet)}
+body.scrolled #topbar::after{opacity:1}
+:focus-visible{outline:2px solid var(--mh);outline-offset:2px}
+input:focus-visible,textarea:focus-visible{outline:2px solid var(--mh);outline-offset:1px}
+#composer input:focus-visible{outline:0}
+#composer:focus-within{border-color:var(--ink)}
+.nb:focus-visible{outline:0}
+.nb:focus-visible span{outline:2px solid var(--mh);outline-offset:1px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}}
+:root{--nav-h:70px;--cmp-h:66px}
+.secret{-webkit-text-security:disc}
+@media (max-height:520px){
+  #topbar{height:calc(env(safe-area-inset-top) + 56px);padding-top:calc(env(safe-area-inset-top) + 6px)}
+  #shell{margin-top:calc(env(safe-area-inset-top) + 58px)}
+  .nb{height:46px}
+  #bnav{padding-top:2px;padding-bottom:calc(env(safe-area-inset-bottom) + 2px)}
+  #cbar .cchip[data-p]{display:none}
+  .greet{gap:8px}
+}
+html,body{overscroll-behavior-y:contain}
 .warn{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.4);border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px}
 body.kb #bnav{display:none}
-body.kb #dock{bottom:calc(env(safe-area-inset-bottom) + 10px)}
-body.kb #fade{height:calc(env(safe-area-inset-bottom) + 150px)}
-body.kb #pop{bottom:calc(env(safe-area-inset-bottom) + 74px)}
-#chatlog{display:flex;flex-direction:column;gap:22px;padding:18px 16px calc(220px + env(safe-area-inset-bottom))}
+body.kb #composer{bottom:calc(env(safe-area-inset-bottom) + 10px)}
+body.kb #cbar{bottom:calc(env(safe-area-inset-bottom) + 10px + var(--cmp-h) + 8px)}
+body.kb #fade{height:calc(var(--cmp-h) + 110px)}
+body.kb #pop{bottom:calc(env(safe-area-inset-bottom) + 10px + var(--cmp-h) + 8px)}
+#chatlog{display:flex;flex-direction:column;gap:22px;padding:18px 16px calc(var(--nav-h) + var(--cmp-h) + 160px)}
 .msg.user{align-self:flex-end;max-width:88%}
 .ub{background:var(--s2);border-radius:20px;padding:10px 15px;white-space:pre-wrap;word-break:break-word;font-size:15px}
 .ub img{max-width:200px;border-radius:12px;display:block;margin-bottom:8px}
@@ -253,45 +272,38 @@ body.kb #pop{bottom:calc(env(safe-area-inset-bottom) + 74px)}
 .bt.errtxt{color:var(--er)}
 .lead{margin:0 0 10px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.chipb{background:var(--s2);border:1px solid var(--bd);border-radius:999px;min-height:48px;padding:10px 16px;font-size:13.5px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--tx)}
+.chipb{background:var(--s2);border:1px solid var(--bd);border-radius:999px;min-height:44px;padding:0 14px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--tx)}
 .chipb:active{background:var(--s3)}
 .chipb svg{width:16px;height:16px}
 .typing i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mu);margin-right:5px;animation:blink 1.2s infinite}
 .typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
 @keyframes blink{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.typing i{animation:none}}
-.vid small a{color:var(--mh)}
+.vid small a{color:var(--mh);display:inline-block;padding:14px 4px;margin:-14px -4px}
 .pdfbox .paper{max-height:380px;overflow:auto;margin-top:10px}
 .nm>h1:first-child{display:none}
 .pdfbox .themes{padding-top:4px}
-#fade{position:fixed;z-index:24;left:50%;transform:translateX(-50%);width:100%;max-width:860px;bottom:0;height:calc(env(safe-area-inset-bottom) + 190px);background:linear-gradient(to bottom,transparent,var(--sheet) 65%);pointer-events:none}
-.cchip{flex:none;background:var(--sheet);border:1px solid var(--bd2);border-radius:999px;min-height:48px;padding:8px 16px;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 1px 6px rgba(0,0,0,.05);white-space:nowrap;color:var(--tx)}
+#fade{position:fixed;z-index:24;left:50%;transform:translateX(-50%);width:100%;max-width:860px;bottom:0;height:calc(var(--nav-h) + var(--cmp-h) + 110px);background:linear-gradient(to bottom,transparent,var(--sheet) 62%);pointer-events:none}
+#cbar{position:fixed;z-index:26;left:50%;transform:translateX(-50%);width:calc(100% - 30px);max-width:830px;bottom:calc(var(--nav-h) + 12px + var(--cmp-h) + 8px);display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+#cbar:empty{display:none}
+.cchip{flex:none;background:var(--sheet);border:1px solid var(--bd2);border-radius:999px;min-height:44px;padding:0 14px;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;box-shadow:0 1px 6px rgba(0,0,0,.05);white-space:nowrap;color:var(--tx)}
 .cchip svg{width:16px;height:16px}
-.cchip img{height:24px;width:24px;object-fit:cover;border-radius:6px}
-.cchip button{border:0;background:none;color:var(--mu);cursor:pointer;min-width:44px;min-height:44px;display:inline-grid;place-items:center;margin:-8px -12px -8px 0;border-radius:50%}
+.cchip img{height:22px;width:22px;object-fit:cover;border-radius:6px}
+.cchip button{border:0;background:none;color:var(--mu);cursor:pointer;min-width:44px;min-height:44px;margin:0 -12px 0 -6px;padding:0}
 .cchip.on{border-color:var(--ink)}
 .gchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-/* landscape / short-viewport compaction so chat gets >=65% of screen */
-@media (max-height:520px){
- #topbar{height:calc(env(safe-area-inset-top) + 52px);padding:calc(env(safe-area-inset-top) + 2px) 12px}
- #shell{margin-top:calc(env(safe-area-inset-top) + 54px);min-height:calc(100vh - env(safe-area-inset-top) - 54px);min-height:calc(100dvh - env(safe-area-inset-top) - 54px)}
- #home{min-height:calc(100vh - env(safe-area-inset-top) - 54px);min-height:calc(100dvh - env(safe-area-inset-top) - 54px)}
- #bnav{padding:2px 10% calc(env(safe-area-inset-bottom) + 2px)}
- .nb{min-height:48px}
- .nb span{height:36px}
- #dock{bottom:calc(env(safe-area-inset-bottom) + 56px);gap:6px}
- #fade{height:calc(env(safe-area-inset-bottom) + 128px)}
- #chatlog{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
- .greet{padding:12px 20px 130px;gap:10px}
-}
+.tg{width:38px;height:22px;border-radius:999px;background:var(--s3);position:relative;transition:background .2s;flex:none}
+.tg::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg.on{background:var(--ink)}
+.tg.on::after{transform:translateX(16px);background:var(--onink)}
 </style>
 </head>
 <body>
 <div id="topbar">
-  <button type="button" class="cbtn" id="tbMenu" data-i="menu" aria-label="Menu"></button>
+  <button class="cbtn" id="tbMenu" data-i="menu" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false"></button>
   <div class="pair">
-    <button type="button" class="cbtn" id="tbSearch" data-i="search" aria-label="Saved notes search"></button>
-    <button type="button" class="cbtn" id="ghost" data-i="ghost" aria-label="Private mode"></button>
+    <button class="cbtn" id="tbSearch" data-i="search" aria-label="Saved notes search"></button>
+    <button class="cbtn" id="ghost" data-i="ghost" aria-label="Private mode"></button>
   </div>
 </div>
 
@@ -299,17 +311,18 @@ body.kb #pop{bottom:calc(env(safe-area-inset-bottom) + 74px)}
   <section id="home">
     <div class="greet"><svg viewBox="0 0 48 48" fill="none" stroke="#7c5cfc" stroke-width="4.6" stroke-linecap="round"><path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6L10.6 37.4"/></svg><h1 id="gtext"></h1><p id="gsub" hidden>Private notes save nahi honge</p>
       <div class="gchips">
-        <button type="button" class="cchip" id="gcLink"><i data-i="clip"></i>Link paste karo</button>
-        <button type="button" class="cchip" id="gcTr"><i data-i="doc"></i>Transcript paste</button>
+        <button class="cchip" id="gcLink"><i data-i="clip"></i>Link paste karo</button>
+        <button class="cchip" id="gcSearch"><i data-i="search"></i>YouTube search</button>
+        <button class="cchip" id="gcTr"><i data-i="doc"></i>Transcript paste</button>
       </div>
     </div>
-    <div id="chatlog" aria-live="polite" aria-atomic="false" hidden></div>
+    <div id="chatlog" hidden></div>
   </section>
 
   <section id="library" hidden>
     <div class="pad">
       <h2 class="vt">Saved handbooks</h2>
-      <input id="lq" type="text" placeholder="Saved notes me search karo…" autocomplete="off" style="margin-bottom:12px">
+      <input id="lq" aria-label="Saved notes search" placeholder="Saved notes me search karo…" autocomplete="off" style="margin-bottom:12px">
       <div id="recent"></div>
     </div>
   </section>
@@ -324,94 +337,80 @@ body.kb #pop{bottom:calc(env(safe-area-inset-bottom) + 74px)}
 </main>
 
 <div id="fade"></div>
-<div id="dock">
-  <div id="cbar"></div>
-  <div id="composer" hidden>
-    <form id="cform" action="javascript:void(0)" autocomplete="off" style="display:contents">
-      <button type="button" class="rb" id="plus" data-i="plus" aria-label="Options"></button>
-      <input id="link" type="text" placeholder="YouTube link daalo ya kuch pucho" enterkeyhint="send" autocomplete="off" autocapitalize="off">
-      <button type="button" class="rb" id="mic" data-i="mic" aria-label="Dictate"></button>
-      <button type="button" class="rb dark" id="vbtn" aria-label="Voice"></button>
-    </form>
-  </div>
+<div id="cbar"></div>
+<div id="composer" hidden>
+  <form id="cform" action="javascript:void(0)" autocomplete="off" style="display:contents">
+    <button type="button" class="rb" id="plus" data-i="plus" aria-label="Options" aria-haspopup="menu" aria-expanded="false"></button>
+    <input id="link" aria-label="Link, topic ya sawaal" placeholder="Link ya topic daalo" enterkeyhint="send" autocomplete="off" autocapitalize="off">
+    <button type="button" class="rb" id="mic" data-i="mic" aria-label="Dictate"></button>
+    <button type="button" class="rb dark" id="vbtn" aria-label="Voice"></button>
+  </form>
 </div>
 <input type="file" id="file" accept="image/*" hidden>
 <div id="popBack" hidden></div>
 <div id="pop">
-  <button type="button" class="pi" id="piImg"><i data-i="img"></i>Photo se sawaal</button>
-  <button type="button" class="pi" id="piPaste"><i data-i="clip"></i>Clipboard se link paste</button>
-  <button type="button" class="pi" id="piTr"><i data-i="doc"></i>Transcript paste karo</button>
-  <div class="pi" style="cursor:default"><i data-i="globe"></i><span class="grow">Notes ki bhasha</span><div class="seg langSeg"><button type="button" data-l="Hindi">हिंदी</button><button type="button" data-l="English">English</button></div></div>
-  <button type="button" class="pi" id="piLib"><i data-i="stack"></i>Saved handbooks</button>
-  <button type="button" class="pi" id="piSet"><i data-i="gear"></i>Settings / API key</button>
+  <button class="pi" id="piImg"><i data-i="img"></i>Photo se sawaal</button>
+  <button class="pi" id="piPaste"><i data-i="clip"></i>Clipboard se link paste</button>
+  <button class="pi" id="piTr"><i data-i="doc"></i>Transcript paste karo</button>
+  <button class="pi" id="piLong"><i data-i="clock"></i><span class="grow">Sirf lambi lectures (20+ min)</span><span class="tg" id="longTg"></span></button>
+  <div class="pi" style="cursor:default"><i data-i="globe"></i><span class="grow">Notes ki bhasha</span><div class="seg langSeg"><button data-l="Hindi">हिंदी</button><button data-l="English">English</button></div></div>
+  <button class="pi" id="piLib"><i data-i="stack"></i>Saved handbooks</button>
+  <button class="pi" id="piSet"><i data-i="gear"></i>Settings / API key</button>
 </div>
 
 <nav id="bnav">
-  <button type="button" class="nb on" data-n="home" aria-label="Chat"><span data-i="chat"></span></button>
-  <button type="button" class="nb" data-n="library" aria-label="Saved handbooks"><span data-i="stack"></span></button>
-  <button type="button" class="nb" data-n="themes" aria-label="PDF themes"><span data-i="copy"></span></button>
+  <button class="nb on" data-n="home" aria-label="Chat"><span data-i="chat"></span></button>
+  <button class="nb" data-n="library" aria-label="Saved handbooks"><span data-i="stack"></span></button>
+  <button class="nb" data-n="search" aria-label="YouTube search"><span data-i="sq"></span></button>
+  <button class="nb" data-n="themes" aria-label="PDF themes"><span data-i="copy"></span></button>
 </nav>
 
 <div id="dback"></div>
-<aside id="drawer" aria-label="Menu">
+<aside id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
   <div class="brand"><svg viewBox="0 0 48 48" fill="none" stroke="#7c5cfc" stroke-width="4.6" stroke-linecap="round"><path d="M24 5v38M5 24h38M10.6 10.6l26.8 26.8M37.4 10.6L10.6 37.4"/></svg>Notemap AI</div>
-  <button type="button" class="pi" id="dNew"><i data-i="plus"></i>Naya chat</button>
-  <button type="button" class="pi" id="dLib"><i data-i="stack"></i>Saved handbooks</button>
-  <button type="button" class="pi" id="dSet"><i data-i="gear"></i>Settings / API key</button>
+  <button class="pi" id="dNew"><i data-i="plus"></i>Naya chat</button>
+  <button class="pi" id="dLib"><i data-i="stack"></i>Saved handbooks</button>
+  <button class="pi" id="dSet"><i data-i="gear"></i>Settings / API key</button>
   <div style="padding:10px 12px 4px"><div class="hint" style="margin-bottom:6px">Appearance</div>
-    <div class="seg" id="uiSeg" style="display:flex"><button type="button" data-u="auto">Auto</button><button type="button" data-u="light">Light</button><button type="button" data-u="dark">Dark</button></div></div>
+    <div class="seg" id="uiSeg" style="display:flex"><button data-u="auto">Auto</button><button data-u="light">Light</button><button data-u="dark">Dark</button></div></div>
   <h4>Recent</h4>
   <div id="dRecent"></div>
 </aside>
 
-<div class="modal" id="trM" role="dialog" aria-modal="true" aria-labelledby="trTitle">
-  <div class="sheet">
-    <div class="sheet-hd"><h3 id="trTitle">Transcript paste karo</h3><button type="button" class="xbtn" id="trX" aria-label="Close">✕</button></div>
-    <textarea id="tr" rows="9" placeholder="Lecture ka spoken text / transcript yahan paste karo…"></textarea>
-    <div class="row"><button type="button" class="ghost" id="trClose">Cancel</button><button type="button" class="btn pri" id="trGo">Notes banao</button></div>
+<div class="modal" id="trM">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Transcript paste karo">
+    <h3>Transcript paste karo</h3>
+    <textarea id="tr" aria-label="Transcript" rows="9" placeholder="Lecture ka spoken text / transcript yahan paste karo…"></textarea>
+    <div class="row"><button class="ghost" id="trClose">Cancel</button><button class="btn pri" id="trGo">Notes banao</button></div>
   </div>
 </div>
 
-<div class="modal" id="setM" role="dialog" aria-modal="true" aria-labelledby="setTitle">
-  <div class="sheet">
-    <div class="sheet-hd"><h3 id="setTitle">Gemini API key</h3><button type="button" class="xbtn" id="setX" aria-label="Close">✕</button></div>
-    <p class="hint" id="setMsg">Free key banao: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Security ke liye Google Cloud Console me apni key ko website referrer par restrict zaroor karo. Key sirf tumhare browser me save hoti hai.</p>
-    <form id="setForm" action="javascript:void(0)" autocomplete="off" style="display:flex;flex-direction:column;gap:12px">
-      <div><label for="key">API key</label><input id="key" type="text" class="masked-key" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="AIza…"></div>
-      <div><label for="model">Model</label><input id="model" type="text" list="models" autocomplete="off"></div>
-      <datalist id="models"><option value="gemini-flash-latest"><option value="gemini-pro-latest"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"><option value="gemini-2.5-flash-lite"></datalist>
-      <div class="row"><button type="button" class="ghost" id="wipe">Saara data hatao</button><button type="submit" class="btn pri" id="saveSet">Save</button></div>
-    </form>
+<div class="modal" id="setM">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Settings">
+    <h3>Gemini API key</h3>
+    <p class="hint" id="setMsg">Free key banao: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Key sirf tumhare browser me save hoti hai aur sirf Google ko bheji jaati hai.</p>
+    <div><label for="key">API key</label><input id="key" class="secret" type="text" name="nm-gk" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="AIza…"></div>
+    <div><label for="model">Model</label><input id="model" list="models" autocomplete="off"></div>
+    <div><label for="ykey">YouTube Data API key (optional, behtar search)</label><input id="ykey" class="secret" type="text" name="nm-yk" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore placeholder="AIza…"></div>
+    <p class="hint">Is key ke bina search Gemini + Google Search se hota hai (isi Gemini key se). Behtar results ke liye Google Cloud Console me YouTube Data API v3 enable karke API key banao (free, lagbhag 100 searches/din).</p>
+    <datalist id="models"><option value="gemini-flash-latest"><option value="gemini-pro-latest"><option value="gemini-2.5-flash"><option value="gemini-2.5-pro"><option value="gemini-2.5-flash-lite"></datalist>
+    <p class="hint">Tip: Google Cloud Console me key ko sirf “Generative Language API” (YouTube key ko “YouTube Data API v3”) aur apni site ke address (HTTP referrer) tak restrict karo.</p>
+    <div class="row"><button class="ghost" id="wipe">Saara data hatao</button><button class="btn pri" id="saveSet">Save</button></div>
   </div>
 </div>
-
-<div class="modal" id="confM" role="dialog" aria-modal="true" aria-labelledby="confMsg">
-  <div class="sheet">
-    <h3 id="confMsg">Confirm?</h3>
-    <div class="row"><button type="button" class="ghost" id="confNo">Cancel</button><button type="button" class="btn pri" id="confYes">Haan</button></div>
-  </div>
-</div>
-
-<div id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="cfM"><div class="sheet" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><p id="cfT" style="font-size:16px"></p><div class="row"><button class="ghost" id="cfNo">Nahi</button><button class="btn pri" id="cfYes">Haan</button></div></div></div>
+<div id="sr" class="sr" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="toast"></div>
 <div id="printArea" class="doc md"></div>
 
 <script>
+
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const langAttr=s=>/[\u0900-\u097F]/.test(s||'')?'hi':'en';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('Storage full hai – purane handbooks delete karo');return false}}};
-const S={key:store.get('nm_key',''),model:store.get('nm_model','gemini-flash-latest'),lang:store.get('nm_lang','Hindi'),hist:store.get('nm_hist',[]),cur:null,busy:false,ctrl:null,img:null,err:null,t0:0,tick:0};
+const S={key:store.get('nm_key',''),model:store.get('nm_model','gemini-flash-latest'),lang:store.get('nm_lang','Hindi'),mode:'link',hist:store.get('nm_hist',[]),cur:null,busy:false,ctrl:null,img:null,tab:'notes',err:null,t0:0,tick:0,raf:0};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2800)}
-
-/* in-page confirm (works in Android WebView where window.confirm() returns false) */
-let _confRes=null;
-function askConfirm(msg,okLabel){
-  $('#confMsg').textContent=msg;
-  $('#confYes').textContent=okLabel||'Haan';
-  $('#confM').classList.add('show');
-  return new Promise(r=>{_confRes=r})}
-function closeConfirm(v){$('#confM').classList.remove('show');if(_confRes){const f=_confRes;_confRes=null;f(v)}}
 
 /* ---------- markdown ---------- */
 function inl(s){s=esc(s).replace(/&lt;(sub|sup)&gt;([\w+\-]{1,6})&lt;\/\1&gt;/g,'<$1>$2</$1>');return s.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,;:!?]|$)/g,'$1<i>$2</i>')}
@@ -441,7 +440,7 @@ function mdRaw(src){
   }
   return h}
 
-/* ---------- LaTeX cleanup ---------- */
+/* ---------- LaTeX cleanup (safety net) ---------- */
 const TEXCMD='text|textbf|textit|textrm|textsf|mathrm|mathbf|mathit|mathsf|mbox|underline|emph|operatorname';
 const TEXSYM={rightarrow:'→',to:'→',Rightarrow:'⇒',leftarrow:'←',leftrightarrow:'↔',times:'×',div:'÷',neq:'≠',approx:'≈',leq:'≤',geq:'≥',cdot:'·',ldots:'…',dots:'…'};
 function unTex(x){
@@ -453,8 +452,8 @@ function unTex(x){
 function unwrapTex(x,display){
   let y=unTex(x);
   y=y.replace(/(?<![A-Za-z])([A-Za-z]{1,3})_\{?([A-Za-z0-9]{1,4})\}?(?![A-Za-z0-9_])/g,'$1<sub>$2</sub>');
-  if(/\\[a-zA-Z]+|[\^=]|[{}]/.test(y.replace(/\\[_{}%&#]/g,'')))return null;
-  if(!display&&(/^\s|\s$/.test(y)||/^\d/.test(y)))return null;
+  if(/\\[a-zA-Z]+|[\^=]|[{}]/.test(y.replace(/\\[_{}%&#]/g,'')))return null;       // real math: leave untouched
+  if(!display&&(/^\s|\s$/.test(y)||/^\d/.test(y)))return null;                      // looks like currency ($5 and $10)
   y=y.replace(/\\([_{}%&#])/g,'$1');
   return display?y.trim():y}
 function cleanMd(src){
@@ -544,25 +543,19 @@ const CHAT_SYS=l=>`You are a friendly study assistant. The student's study handb
 
 ${FMT}`;
 
-S.nav='home';S.priv=false;S.rec=null;S.ui=store.get('nm_ui','auto');
-/* ---------- pdf themes + lazy font loading ---------- */
+S.ykey=store.get('nm_ykey','');S.view='notes';S.nav='home';S.priv=false;S.rec=null;S.ui=store.get('nm_ui','auto');S.results=[];S.q='';S.sErr='';S.sNote='';S.searching=false;
+/* ---------- pdf themes ---------- */
 const THEMES=[{id:'classic',name:'Classic'},{id:'notebook',name:'Notebook'},{id:'color',name:'Study colors'},{id:'book',name:'Textbook'},{id:'graph',name:'Graph paper'}];
 S.theme=THEMES.some(t=>t.id===store.get('nm_theme','classic'))?store.get('nm_theme','classic'):'classic';
-const THEME_FONT_URL={
-  notebook:'https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&family=Caveat:wght@500;700&display=swap',
-  color:'https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap',
-  book:'https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700&display=swap',
-  graph:'https://fonts.googleapis.com/css2?family=Patrick+Hand&family=Kalam:wght@400;700&display=swap'
-};
 const THEME_FONTS={classic:['16px Inter','700 16px Inter','16px "Noto Sans Devanagari"'],notebook:['16px Kalam','700 16px Kalam','700 40px Caveat'],color:['16px Poppins','600 16px Poppins','16px "Noto Sans Devanagari"'],book:['16px Merriweather','700 16px Merriweather','16px "Noto Serif Devanagari"'],graph:['16px "Patrick Hand"','16px Kalam','700 16px Kalam']};
-const _loadedThemeCss=new Set();
-function ensureThemeFontCss(id){
-  const url=THEME_FONT_URL[id];if(!url||_loadedThemeCss.has(id))return;
-  _loadedThemeCss.add(id);
-  const l=document.createElement('link');l.rel='stylesheet';l.href=url;document.head.appendChild(l)}
-function themeFonts(id){
-  ensureThemeFontCss(id);
-  return document.fonts?Promise.all((THEME_FONTS[id]||[]).map(f=>document.fonts.load(f,'Aa अआ').catch(()=>0))):Promise.resolve()}
+const THEME_CSS={classic:'',notebook:'family=Kalam:wght@400;700&family=Caveat:wght@700',color:'family=Poppins:wght@400;600;700',book:'family=Merriweather:wght@400;700&family=Noto+Serif+Devanagari:wght@400;700',graph:'family=Patrick+Hand&family=Kalam:wght@400;700'};
+const _fc={};
+function ensureFontCss(id){
+  const q=THEME_CSS[id];if(!q)return Promise.resolve();
+  if(_fc[id])return _fc[id];
+  return _fc[id]=new Promise(res=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?'+q+'&display=swap';l.onload=l.onerror=()=>res();document.head.appendChild(l);setTimeout(res,4000)})}
+function themeFonts(id){return ensureFontCss(id).then(()=>document.fonts?Promise.all((THEME_FONTS[id]||[]).map(f=>document.fonts.load(f,'Aa अआ').catch(()=>0))):0)}
+function allThemeFonts(){THEMES.forEach(t=>themeFonts(t.id))}
 const ICON={
  menu:'<svg class="i" viewBox="0 0 24 24"><path d="M5 8.5h14M5 15.5h9"/></svg>',
  search:'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
@@ -573,30 +566,30 @@ const ICON={
  send:'<svg class="i" viewBox="0 0 24 24" style="stroke-width:2.1"><path d="M12 19V6M6.5 11.5L12 6l5.5 5.5"/></svg>',
  chat:'<svg class="i f" viewBox="0 0 24 24"><circle cx="9.5" cy="10.5" r="6.5"/><path d="M5 15l-1.7 4.2L8.3 17z"/><circle cx="16.2" cy="15.2" r="4.8" style="stroke:var(--s2)" stroke-width="1.6"/></svg>',
  stack:'<svg class="i" viewBox="0 0 24 24"><path d="M8 4.5h8M7 7.5h10"/><path d="M5.5 10.5h13l-1.2 8.2a1.5 1.5 0 0 1-1.5 1.3H8.2a1.5 1.5 0 0 1-1.5-1.3z"/></svg>',
+ sq:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="11" cy="11" r="3.4"/><path d="M13.6 13.6l3 3"/></svg>',
  copy:'<svg class="i" viewBox="0 0 24 24"><rect x="4" y="8" width="11" height="13" rx="2.5" transform="rotate(-10 9.5 14.5)"/><rect x="9" y="3" width="11" height="13" rx="2.5" transform="rotate(8 14.5 9.5)"/></svg>',
  doc:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M9 12.5h6M9 16h6"/></svg>',
  globe:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 2.5 14.5 0 17M12 3.5c-2.5 2.5-2.5 14.5 0 17"/></svg>',
  gear:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg>',
- clip:'<svg class="i" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9.5 5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1M9 11h6M9 15h4"/></svg>',
- stop:'<svg class="i f" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5"/></svg>',
- copy2:'<svg class="i" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>',
- link:'<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
- trans:'<svg class="i" viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c.5 3.5 3 6 6 7M12 6c-.5 3.5-3 6-6.5 7.5M13 20l4-9 4 9M14.5 17h5"/></svg>',
- pdf:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M12 11v5M9.8 14l2.2 2.2 2.2-2.2"/></svg>',
- img:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.5 4 3.5"/></svg>'
+ clip:'<svg class="i" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9.5 5V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1M9 11h6M9 15h4"/></svg>'
 };
 const mqDark=matchMedia('(prefers-color-scheme: dark)');
+function syncTopColor(){
+  const dark=document.documentElement.dataset.theme==='dark',sc=document.body.classList.contains('scrolled');
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?(sc?'#1e1e1e':'#121212'):(sc?'#ffffff':'#efefef')}
+let _scq=false;
+addEventListener('scroll',()=>{if(_scq)return;_scq=true;requestAnimationFrame(()=>{_scq=false;const on=scrollY>6;if(on!==document.body.classList.contains('scrolled')){document.body.classList.toggle('scrolled',on);syncTopColor()}})},{passive:true});
 function applyUI(){
   const dark=S.ui==='dark'||(S.ui!=='light'&&mqDark.matches);
   document.documentElement.dataset.theme=dark?'dark':'light';
-  document.querySelector('meta[name=theme-color]').content=dark?'#121212':'#efefef';
+  syncTopColor();
   $$('#uiSeg button').forEach(b=>b.classList.toggle('on',b.dataset.u===S.ui))}
 mqDark.addEventListener&&mqDark.addEventListener('change',applyUI);
 const GREETS=["Let's revise","Let's study","Let's map it out","Ready to learn?","Let's make notes"];
 S.greet=GREETS[Math.floor(Math.random()*GREETS.length)];
-function parseYT(u){try{const x=new URL(/^https?:/i.test(u)?u:'https://'+u);const h=x.hostname.replace(/^www\./,'').toLowerCase();let id='';
-  if(h==='youtu.be')id=x.pathname.slice(1).split('/')[0];
-  else if(h==='youtube.com'||h==='m.youtube.com'||h==='music.youtube.com')id=x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|live|embed)\/([^/?]+)/)||[])[1]||'';
+function parseYT(u){try{const x=new URL(/^https?:/i.test(u)?u:'https://'+u);let id='';
+  if(x.hostname.includes('youtu.be'))id=x.pathname.slice(1);
+  else if(x.hostname.includes('youtube.com'))id=x.searchParams.get('v')||(x.pathname.match(/^\/(?:shorts|live|embed)\/([^/?]+)/)||[])[1]||'';
   return /^[\w-]{11}$/.test(id)?id:''}catch{return ''}}
 const titleOf=md=>((md||'').match(/^#\s+(.+)$/m)||[])[1]?.replace(/[*_`]/g,'').trim();
 function persist(hb){
@@ -604,42 +597,94 @@ function persist(hb){
   const i=S.hist.findIndex(h=>h.id===hb.id);if(i<0)S.hist.unshift(hb);else S.hist[i]=hb;
   if(!hb.partial&&hb.url)S.hist=S.hist.filter(h=>!(h.partial&&h.id!==hb.id&&h.url===hb.url&&h.lang===hb.lang));
   S.hist=S.hist.slice(0,30);
-  store.set('nm_hist',S.hist.map(h=>({...h,src:undefined,chat:(h.chat||[]).filter(m=>!m.err&&(m.text||m.img)).map(({role,text})=>({role,text}))})))}
-function fileToJpeg(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('load'))};im.src=u})}
+  store.set('nm_hist',S.hist.map(h=>({...h,src:undefined,chat:(h.chat||[]).filter(m=>!m.err&&m.text).map(({role,text})=>({role,text}))})))}
+function fileToJpeg(f){return new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.82))};im.onerror=rej;im.src=u})}
 function listen(auto){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR)return toast('Voice input is browser/WebView me support nahi hai. Type ya keyboard mic use karo.');
+  if(!SR)return toast('Voice input is browser me nahi chalta. Chrome try karo.');
   if(S.rec){S.rec.stop();return}
   const r=new SR();r.lang=S.lang==='Hindi'?'hi-IN':'en-IN';r.interimResults=true;r.continuous=false;let fin='';
   r.onstart=()=>{S.rec=r;$('#composer').classList.add('listening')};
   r.onresult=e=>{let t='';for(const x of e.results)t+=x[0].transcript;fin=t;$('#link').value=t;updVoice()};
   r.onerror=e=>toast(e.error==='not-allowed'?'Mic ki permission allow karo':'Voice input fail hua');
   r.onend=()=>{S.rec=null;$('#composer').classList.remove('listening');if(auto&&fin.trim())submitComposer()};
-  try{r.start()}catch{toast('Voice input start nahi hua')}}
+  try{r.start()}catch{}}
 async function copyText(t,msg){
   let ok=false;
   try{await navigator.clipboard.writeText(t);ok=true}catch{
     try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}catch{}}
   toast(ok?(msg||'Link copy ho gaya'):'Copy nahi hua, manually select karo')}
-const DEFAULT_SET_MSG=$('#setMsg').innerHTML;
-function openSettings(msg){$('#key').value=S.key;$('#model').value=S.model;if(msg)$('#setMsg').textContent=msg;else $('#setMsg').innerHTML=DEFAULT_SET_MSG;$('#setM').classList.add('show')}
+const decEnt=x=>{const t=document.createElement('textarea');t.innerHTML=x||'';return t.value};
+function fmtDur(iso){const m=/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.exec(iso||'');if(!m)return '';const h=+m[1]||0,mi=+m[2]||0,sec=+m[3]||0;return (h?h+':'+String(mi).padStart(2,'0'):mi)+':'+String(sec).padStart(2,'0')}
+function fmtViews(n){n=+n;if(!n)return '';return n>=1e6?(n/1e6).toFixed(1)+'M views':n>=1e3?Math.round(n/1e3)+'K views':n+' views'}
+async function ytFetch(u){   // key goes in a header so it never shows up in URLs or logs; falls back to the URL form if refused
+  const r=await fetch(u,{headers:{'x-goog-api-key':S.ykey}}).catch(()=>null);
+  if(r&&r.ok)return r;
+  if(!r||[400,401,403].includes(r.status))return fetch(u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(S.ykey));
+  return r}
+async function searchYT(q){
+  const long=S.longOnly;
+  const u='https://www.googleapis.com/youtube/v3/search?'+new URLSearchParams({part:'snippet',type:'video',maxResults:'12',q,relevanceLanguage:S.lang==='Hindi'?'hi':'en',safeSearch:'moderate',...(long?{videoDuration:'long'}:{}),});
+  const r=await ytFetch(u),j=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(j.error?.message||('YouTube API '+r.status));
+  const items=(j.items||[]).filter(x=>x.id?.videoId).map(x=>({id:x.id.videoId,title:decEnt(x.snippet.title),channel:decEnt(x.snippet.channelTitle)}));
+  if(items.length){
+    try{const d=await (await ytFetch('https://www.googleapis.com/youtube/v3/videos?'+new URLSearchParams({part:'contentDetails,statistics',id:items.map(i=>i.id).join(',')}))).json();
+      const m={};(d.items||[]).forEach(v=>m[v.id]=v);
+      items.forEach(i=>{const v=m[i.id];if(v){i.dur=fmtDur(v.contentDetails?.duration);i.views=fmtViews(v.statistics?.viewCount)}})}catch{}}
+  return items}
+async function oembed(id){
+  const c=new AbortController(),t=setTimeout(()=>c.abort(),6000);
+  try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id),{signal:c.signal});
+    if(r.ok){const j=await r.json();return {ok:true,title:j.title,channel:j.author_name}}
+    return {dead:r.status===404}}
+  catch{return {}}finally{clearTimeout(t)}}
+async function searchGemini(q){
+  const lang=S.lang==='Hindi'?'Hindi':'English',long=S.longOnly;
+  const prompt=`Use Google Search to find up to 10 real YouTube videos for this study topic: "${q}". Prefer ${lang}-language ${long?'full-length lectures (20+ minutes)':'lectures and explanations'} from reputable educators. Return ONLY a JSON array (no markdown, no commentary) of objects {"title":"","channel":"","url":""}. Each url must be a full https://www.youtube.com/watch?v=... link that actually appeared in the search results. Never invent videos.`;
+  const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(S.model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':S.key},
+    body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],tools:[{google_search:{}}],generationConfig:{temperature:.2}})});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){const e=new Error(j.error?.message||('Gemini '+r.status));e.status=r.status;throw e}
+  const txt=(j.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');
+  let items=[];try{const m=txt.match(/\[[\s\S]*\]/);if(m)items=JSON.parse(m[0])}catch{}
+  items=(Array.isArray(items)?items:[]).map(x=>({id:parseYT(String(x&&x.url||'')),title:String(x&&x.title||''),channel:String(x&&x.channel||'')}));
+  if(!items.some(x=>x.id)){items=[...new Set([...txt.matchAll(/(?:v=|youtu\.be\/)([\w-]{11})/g)].map(m=>m[1]))].map(id=>({id,title:'',channel:''}))}
+  const seen=new Set();items=items.filter(x=>x.id&&!seen.has(x.id)&&seen.add(x.id)).slice(0,10);
+  const ver=await Promise.all(items.map(x=>oembed(x.id)));
+  const out=[];
+  items.forEach((x,i)=>{const v=ver[i];if(v.dead)return;if(v.ok){x.title=v.title;x.channel=v.channel}if(!x.title)x.title='YouTube video';out.push(x)});
+  return out}
+function openSettings(msg){$('#key').value=S.key;$('#ykey').value=S.ykey;$('#model').value=S.model;if(msg)$('#setMsg').textContent=msg;$('#setM').classList.add('show')}
 
-Object.assign(S,{thread:[],mid:0,loadMsg:null,note:''});
+Object.assign(S,{thread:[],mid:0,searchMode:false,longOnly:false,loadMsg:null,stopFn:null,note:''});
+Object.assign(ICON,{
+ stop:'<svg class="i f" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2.5"/></svg>',
+ yt:'<svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg>',
+ copy2:'<svg class="i" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6.5a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></svg>',
+ link:'<svg class="i" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
+ trans:'<svg class="i" viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c.5 3.500 3 6 6 7M12 6c-.5 3.500-3 6-6.500 7.500M13 20l4-9 4 9M14.500 17h5"/></svg>',
+ pdf:'<svg class="i" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1z"/><path d="M14 3.5V8h4M12 11v5M9.800 14l2.200 2.200 2.200-2.200"/></svg>',
+ img:'<svg class="i" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4.5 4 3.5 3-2.500 4 3.500"/></svg>',
+ clock:'<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>'
+});
+Object.keys(ICON).forEach(k=>{ICON[k]=ICON[k].replace('<svg ','<svg aria-hidden="true" focusable="false" ')});
+const SEARCH_RE=/^\s*(search|find|yt|youtube|dhundo|dhoondo|khojo)\b[:\s-]*/i;
 const SUGG=[['Simple me samjhao','Explain the hardest topic in these notes in very simple words with an example.'],['Quiz me','Quiz me with 5 MCQs from these notes, one at a time. Wait for my answer.'],['Important questions','List the 10 most important exam questions from these notes.'],['Flashcards','Make 15 flashcards (Question → Answer) from these notes.']];
 const VIEWS={home:'#home',library:'#library',themes:'#themesView'};
 
 /* ---------- shell ---------- */
 function closeUI(){document.body.classList.remove('drawer');$('#pop').classList.remove('show');$('#popBack').hidden=true}
-function syncNav(){$$('#bnav .nb').forEach(b=>b.classList.toggle('on',b.dataset.n===S.nav))}
+function syncNav(){const cur=S.nav==='home'&&S.searchMode?'search':S.nav;$$('#bnav .nb').forEach(b=>{const on=b.dataset.n===cur;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')})}
 function show(v){
   S.nav=v;
   Object.entries(VIEWS).forEach(([k,sel])=>{$(sel).hidden=k!==v});
-  const on=v==='home';$('#dock').hidden=!on;$('#composer').hidden=!on;$('#fade').hidden=!on;
+  const on=v==='home';$('#composer').hidden=!on;$('#cbar').hidden=!on;$('#fade').hidden=!on;
   closeUI();syncNav();
   if(v==='library')renderLists();
   if(v==='themes')renderThemeGrid();
   if(v!=='home')scrollTo(0,0)}
-function listHTML(arr,none){return arr.length?arr.map(h=>`<div class="rec" data-id="${h.id}"><div style="flex:1;min-width:0"><b lang="${h.lang==='Hindi'?'hi':'en'}">${esc(h.title||'Untitled')}</b><small>${h.lang==='Hindi'?'हिंदी':'English'} · ${new Date(h.created).toLocaleDateString()}${h.partial?' · adhura':''}</small></div><button type="button" class="x" data-del="${h.id}" aria-label="Delete ${esc(h.title||'handbook')}">✕</button></div>`).join(''):`<div class="empty">${none}</div>`}
+function listHTML(arr,none){return arr.length?arr.map(h=>`<div class="rec" data-id="${h.id}"><div style="flex:1;min-width:0"><b>${esc(h.title||'Untitled')}</b><small>${h.lang==='Hindi'?'हिंदी':'English'} · ${new Date(h.created).toLocaleDateString()}${h.partial?' · adhura':''}</small></div><button class="x" data-del="${h.id}" aria-label="Delete">✕</button></div>`).join(''):`<div class="empty">${none}</div>`}
 function renderLists(){
   const q=($('#lq').value||'').trim().toLowerCase();
   $('#recent').innerHTML=listHTML(S.hist.filter(h=>!q||(h.title||'').toLowerCase().includes(q)),q?'Kuch nahi mila.':'Abhi koi handbook nahi. Home par link paste karke pehla bana lo.');
@@ -653,9 +698,8 @@ function renderHome(){
   renderLists()}
 function openTr(){closeUI();$('#trM').classList.add('show');setTimeout(()=>$('#tr').focus(),80)}
 const SAMPLE='# Photosynthesis\n> **Key Points** Light reaction makes ATP; Calvin cycle fixes CO<sub>2</sub>.\n\n## Light reaction\n- Occurs in **thylakoid** membranes\n- Produces ATP and NADPH\n\n| Stage | Site |\n|---|---|\n| Light | Thylakoid |\n| Calvin | Stroma |';
-function renderThemeGrid(){
-  THEMES.forEach(t=>ensureThemeFontCss(t.id));
-  $('#thGrid').innerHTML=THEMES.map(t=>`<button type="button" class="thc${t.id===S.theme?' on':''}" data-th="${t.id}"><div class="thprev"><div class="paper doc md th-${t.id}">${md2html(SAMPLE)}</div></div><b>${t.name}</b></button>`).join('')}
+function renderThemeGrid(){allThemeFonts();$('#thGrid').innerHTML=THEMES.map(t=>`<button class="thc${t.id===S.theme?' on':''}" data-th="${t.id}"><div class="thprev"><div class="paper doc md th-${t.id}">${md2html(SAMPLE)}</div></div><b>${t.name}</b></button>`).join('')}
+
 
 /* ---------- chat engine ---------- */
 const nearBottom=()=>innerHeight+scrollY>=document.documentElement.scrollHeight-180;
@@ -675,7 +719,7 @@ function paintMsg(m,o){
   if(near&&!(o&&o.noScroll)&&m.t!=='user')scrollBottom()}
 function schedulePaint(m){
   if(m._p)return;
-  const d=Math.min(1500,Math.max(200,(S.lastPaintMs||0)*3));
+  const d=Math.min(1500,Math.max(200,(S.lastPaintMs||0)*3));   // slow phones paint less often
   m._p=setTimeout(()=>{m._p=0;const t0=performance.now();(m.t==='notes'&&m.loading?streamPaint:paintMsg)(m);S.lastPaintMs=performance.now()-t0;scheduleSave()},d)}
 function splitBlocks(md){
   const out=[];let cur=[],fence=false;
@@ -695,61 +739,84 @@ function streamPaint(m){
   m._b={src,cnt};
   const tb=el.querySelector('.vid b'),t=titleOf(m.hb.md);if(tb&&t)tb.textContent=t;
   if(near)scrollBottom()}
-const TYPING='<span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>';
-function statusText(m){
-  if(m.t==='text')return S.note||'Jawab ban raha hai…';
-  const s=Math.floor((Date.now()-(m.t0||Date.now()))/1000);
-  return `Handbook ban raha hai… ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · lambi lectures me kuch minute lagte hain.${S.note?' '+S.note:''}`}
-function renderStatus(){const m=S.loadMsg;if(!m)return;const e=document.getElementById('st'+m.id);if(e)e.textContent=statusText(m)}
+const TYPING='<span class="typing"><i></i><i></i><i></i></span>';
+function statusText(m){const s=Math.floor((Date.now()-(m.t0||Date.now()))/1000);return `Handbook ban raha hai… ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')} · lambi lectures me kuch minute lagte hain.${S.note?' '+S.note:''}`}
+function renderStatus(){const m=S.loadMsg;if(!m)return;const e=document.getElementById('st'+m.id);if(e)e.textContent=m.t==='notes'?statusText(m):(S.note||'')}
+function lgOf(t){t=(t||'').slice(0,800);const dev=(t.match(/[\u0900-\u097F]/g)||[]).length,all=(t.match(/\p{L}/gu)||[]).length||1;return dev/all>.3?' lang="hi"':''}
+function plainTxt(t){return String(t||'').replace(/[*_`>#|]/g,' ').replace(/\s+/g,' ').trim()}
+let _ann=0;
+function announce(t){const e=$('#sr');if(!e)return;e.textContent='';clearTimeout(_ann);_ann=setTimeout(()=>{e.textContent=t},80)}
 function msgHTML(m){
-  if(m.t==='user'){let t=m.text||'';if(t.length>420)t=t.slice(0,360)+'… ('+m.text.length+' chars)';return `<div class="ub" lang="${langAttr(t)}">${m.img?`<img src="${m.img}" alt="Attached photo">`:''}${esc(t)}</div>`}
-  if(m.t==='text'){
-    if(m.loading&&!m.text)return `${TYPING}<p class="stat" id="st${m.id}" role="status" aria-live="polite">${esc(S.note||'')}</p>`;
-    return `<div class="bt md${m.err?' errtxt':''}" lang="${langAttr(m.text)}">${m.err?esc(m.text):md2html(m.text)}</div>`}
+  if(m.t==='user'){let t=m.text||'';if(t.length>420)t=t.slice(0,360)+'… ('+m.text.length+' chars)';return `<div class="ub"${lgOf(t)}>${m.img?`<img src="${m.img}" alt="">`:''}${esc(t)}</div>`}
+  if(m.t==='text'){if(m.loading&&!m.text)return TYPING+`<p class="stat" id="st${m.id}">${esc(S.note||'')}</p>`;return `<div class="bt md${m.err?' errtxt':''}"${lgOf(m.text)}>${m.err?esc(m.text):md2html(m.text)}</div>`}
+  if(m.t==='search')return searchHTML(m);
   if(m.t==='notes')return notesHTML(m);
   if(m.t==='pdf')return pdfHTML(m);
   return ''}
+function searchHTML(m){
+  let h=`<p class="lead">${m.loading?'YouTube me dhundh raha hoon…':(m.items.length?'“'+esc(m.q)+'” ke liye ye videos mile:':'')}</p>`;
+  if(m.loading)h+='<div class="bar"></div>';
+  if(m.note)h+=`<p class="hint">${esc(m.note)}</p>`;
+  if(m.err)h+=`<div class="err"><p>${esc(m.err)}</p></div>`;
+  h+=m.items.map(v=>`<div class="res" data-vid="${v.id}"><a class="rth" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${v.id}/mqdefault.jpg" alt="" loading="lazy">${v.dur?`<span>${v.dur}</span>`:''}</a><div class="rin"><b${lgOf(v.title)}>${esc(v.title)}</b><small>${esc([v.channel,v.views].filter(Boolean).join(' · '))}</small><div class="ra"><button class="btn pri sm" data-act="vnotes">Notes banao</button><button class="ghost" data-act="vcopy">Copy link</button></div></div></div>`).join('');
+  if(!m.loading&&m.items.length)h+='<p class="hint" style="margin-top:10px">Kisi video par “Notes banao” dabao, ya naya topic likho.</p>';
+  return h}
 function notesHTML(m){
-  const hb=m.hb,hl=hb.lang==='Hindi'?'hi':'en';
-  let h=`<div class="vid">${hb.vid?`<a href="${esc(hb.url)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${hb.vid}/mqdefault.jpg" alt="" onerror="this.parentNode.remove()"></a>`:''}<div style="min-width:0"><b lang="${hl}">${esc(hb.title||(m.loading?'Handbook ban raha hai…':'Handbook'))}</b><small>${hb.lang==='Hindi'?'हिंदी':'English'}${hb.url?' · <a href="'+esc(hb.url)+'" target="_blank" rel="noopener">Video kholo</a>':' · Transcript se'}${m.saved?' · saved':''}</small></div></div>`;
-  if(m.loading)h+=`<div class="bar"></div><p class="stat" id="st${m.id}" role="status" aria-live="polite">${esc(statusText(m))}</p>`;
-  if(m.err){const e=m.err;h+=`<div class="err"><p>⚠️ ${esc(e.msg)}</p><div class="row" style="justify-content:flex-start">${e.hint==='key'?'<button type="button" class="ghost" data-act="key">API key badlo</button>':''}${e.hint==='text'?'<button type="button" class="ghost" data-act="trtext">Transcript se banao</button>':''}${hb.src?'<button type="button" class="ghost" data-act="retry">Dobara try karo</button>':''}</div></div>`}
-  if(hb.md)h+=`<div class="bt md nm" lang="${hl}">${md2html(hb.md)}</div>`;
-  if(hb.partial&&!m.loading&&hb.md)h+=`<div class="warn">⚠️ Notes adhure hain${hb.why==='limit'?' (token limit poori ho gayi)':hb.why==='stopped'?' (beech me ruk gaya)':''}.<div class="row" style="justify-content:flex-start;margin-top:8px"><button type="button" class="ghost" data-act="continue">Aage likho</button>${hb.src?'<button type="button" class="ghost" data-act="retry">Dobara banao</button>':''}</div></div>`;
-  if(!m.loading&&hb.md)h+=`<div class="acts"><button type="button" class="chipb" data-act="copynotes">${ICON.copy2}Copy notes</button>${hb.url?`<button type="button" class="chipb" data-act="copylink">${ICON.link}Copy link</button>`:''}<button type="button" class="chipb" data-act="translate">${ICON.trans}${hb.lang==='Hindi'?'English me':'हिंदी me'}</button><button type="button" class="chipb" data-act="pdf">${ICON.pdf}PDF</button></div>`;
+  const hb=m.hb;let h=`<div class="vid">${hb.vid?`<a href="${esc(hb.url)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${hb.vid}/mqdefault.jpg" alt="" onerror="this.parentNode.remove()"></a>`:''}<div style="min-width:0"><b${lgOf(hb.title)}>${esc(hb.title||(m.loading?'Handbook ban raha hai…':'Handbook'))}</b><small>${hb.lang==='Hindi'?'हिंदी':'English'}${hb.url?' · <a href="'+esc(hb.url)+'" target="_blank" rel="noopener">Video kholo</a>':' · Transcript se'}${m.saved?' · saved':''}</small></div></div>`;
+  if(m.loading)h+=`<div class="bar"></div><p class="stat" id="st${m.id}">${esc(statusText(m))}</p>`;
+  if(m.err){const e=m.err;h+=`<div class="err"><p>⚠️ ${esc(e.msg)}</p><div class="row" style="justify-content:flex-start">${e.hint==='key'?'<button class="ghost" data-act="key">API key badlo</button>':''}${e.hint==='text'?'<button class="ghost" data-act="trtext">Transcript se banao</button>':''}${hb.src?'<button class="ghost" data-act="retry">Dobara try karo</button>':''}</div></div>`}
+  if(hb.md)h+=`<div class="bt md nm"${lgOf(hb.md)}>${md2html(hb.md)}</div>`;
+  if(hb.partial&&!m.loading&&hb.md)h+=`<div class="warn">⚠️ Notes adhure hain${hb.why==='limit'?' (token limit poori ho gayi)':hb.why==='stopped'?' (beech me ruk gaya)':''}.<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="ghost" data-act="continue">Aage likho</button>${hb.src?'<button class="ghost" data-act="retry">Dobara banao</button>':''}</div></div>`;
+  if(!m.loading&&hb.md)h+=`<div class="acts"><button class="chipb" data-act="copynotes">${ICON.copy2}Copy notes</button>${hb.url?`<button class="chipb" data-act="copylink">${ICON.link}Copy link</button>`:''}<button class="chipb" data-act="translate">${ICON.trans}${hb.lang==='Hindi'?'English me':'हिंदी me'}</button><button class="chipb" data-act="pdf">${ICON.pdf}PDF</button></div>`;
   return h}
 function pdfHTML(m){
-  ensureThemeFontCss(S.theme);
-  const hl=m.hb.lang==='Hindi'?'hi':'en';
-  return `<div class="pdfbox"><p class="lead">PDF taiyaar hai. Theme chuno:</p><div class="themes">${THEMES.map(t=>`<button type="button" class="thb${t.id===S.theme?' on':''}" data-act="pth" data-th="${t.id}"><i class="sw sw-${t.id}">Aa</i>${t.name}</button>`).join('')}</div><div class="paper doc md th-${S.theme}" lang="${hl}">${md2html(m.hb.md)}</div><div class="acts"><button type="button" class="btn pri" data-act="dl">Download PDF</button><button type="button" class="ghost" data-act="dlhtml">Save HTML</button></div><p class="hint" style="margin-top:8px">Print screen me <b>Save as PDF</b> chuno (paper size A4). Agar WebView me print na chale to <b>Save HTML</b> use karo.</p></div>`}
+  return `<div class="pdfbox"><p class="lead">PDF taiyaar hai. Theme chuno:</p><div class="themes">${THEMES.map(t=>`<button class="thb${t.id===S.theme?' on':''}" data-act="pth" data-th="${t.id}"><i class="sw sw-${t.id}">Aa</i>${t.name}</button>`).join('')}</div><div class="paper doc md th-${S.theme}">${md2html(m.hb.md)}</div><div class="acts"><button class="btn pri" data-act="dl">Download PDF</button><button class="chipb" data-act="exp">${ICON.pdf}Notes file (.md)</button></div><p class="hint" style="margin-top:8px">Print screen me <b>Save as PDF</b> chuno, paper size A4.${/; wv\)/.test(navigator.userAgent)?' Is app (WebView) me PDF print nahi chalta, “Notes file” se share/save karo.':''}</p></div>`}
+async function exportNotes(hb){
+  const name=(hb.title||'notes').replace(/[\\/:*?"<>|]/g,'').slice(0,60)||'notes';
+  const file=new File([hb.md],name+'.md',{type:'text/markdown'});
+  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name+'.md';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast('File save ho rahi hai')}
 
 /* composer */
 function renderCbar(){
   let h='';
-  if(S.img)h+=`<span class="cchip"><img src="${S.img}" alt="">Photo<button type="button" data-c="noimg" aria-label="Remove photo">✕</button></span>`;
-  if(!S.busy&&activeHb())h+=SUGG.map(([a,b])=>`<button type="button" class="cchip" data-p="${esc(b)}">${a}</button>`).join('');
+  if(S.searchMode)h+=`<span class="cchip on">${ICON.yt}YouTube search<button data-c="nosearch" aria-label="Band karo">✕</button></span>`;
+  if(S.img)h+=`<span class="cchip"><img src="${S.img}" alt="">Photo<button data-c="noimg" aria-label="Hatao">✕</button></span>`;
+  if(!S.searchMode&&!S.busy&&activeHb())h+=SUGG.map(([a,b])=>`<button class="cchip" data-p="${esc(b)}">${a}</button>`).join('');
   $('#cbar').innerHTML=h}
 function updVoice(){
   const has=$('#link').value.trim().length>0||!!S.img,b=$('#vbtn');
   if(S.busy){b.innerHTML=ICON.stop;b.setAttribute('aria-label','Stop')}
   else if(has){b.innerHTML=ICON.send;b.setAttribute('aria-label','Send')}
-  else{b.innerHTML=ICON.wave;b.setAttribute('aria-label','Voice input')}
+  else{b.innerHTML=ICON.wave;b.setAttribute('aria-label','Voice search')}
   $('#mic').hidden=has||S.busy;
-  $('#link').placeholder=activeHb()?'Notes ke baare me pucho':'YouTube link daalo ya kuch pucho'}
+  $('#link').placeholder=S.searchMode?'YouTube me search karo':(activeHb()?'Notes ke baare me pucho':'Link ya topic daalo')}
+function setSearchMode(on){S.searchMode=on;renderCbar();updVoice();syncNav();if(on)setTimeout(()=>$('#link').focus(),60)}
 function setBusy(b){S.busy=b;clearInterval(S.tick);if(b)S.tick=setInterval(renderStatus,1000);updVoice();renderCbar()}
-function stopAll(){S.ctrl&&S.ctrl.abort()}
-async function confirmLeave(){if(!S.busy)return true;if(!await askConfirm('Chalta kaam ruk jayega. Aage badhna hai?','Haan, ruko'))return false;stopAll();return true}
+function stopAll(){S.ctrl&&S.ctrl.abort();S.stopFn&&S.stopFn()}
+let _cf=null;
+function askConfirm(msg,yes){return new Promise(res=>{_cf=res;$('#cfT').textContent=msg;$('#cfYes').textContent=yes||'Haan';$('#cfM').classList.add('show')})}
+function cfClose(v){$('#cfM').classList.remove('show');const r=_cf;_cf=null;if(r)r(v)}
+async function confirmLeave(){if(!S.busy)return true;if(!await askConfirm('Chalta kaam ruk jayega. Aage badhna hai?'))return false;stopAll();return true}
 
 function submitComposer(){
   if(S.busy)return toast('Ek kaam chal raha hai. Rokne ke liye ■ dabao.');
   const text=$('#link').value.trim(),img=S.img;
   if(!text&&!img)return;
-  if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');
   const tok=(text.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/\S+/i)||[])[0];
   const vid=tok?parseYT(tok):'';
+  const hbNow=activeHb();
+  let route='ask';
+  if(vid)route='notes';
+  else if(img)route='ask';
+  else if(text.length>1200)route='transcript';
+  else if(S.searchMode||SEARCH_RE.test(text)||!hbNow)route='search';
+  if(route==='search'){if(!S.key&&!S.ykey)return openSettings('Search ke liye Gemini API key chahiye.')}
+  else if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');
   $('#link').value='';S.img=null;try{localStorage.removeItem(DKEY)}catch{}
-  if(vid){pushMsg({t:'user',text});startNotes({vid})}
-  else if(!img&&text.length>1200){pushMsg({t:'user',text});startNotes({transcript:text})}
+  if(route==='notes'){pushMsg({t:'user',text});startNotes({vid})}
+  else if(route==='transcript'){pushMsg({t:'user',text});startNotes({transcript:text})}
+  else if(route==='search'){const q=text.replace(SEARCH_RE,'').trim()||text;S.searchMode=false;pushMsg({t:'user',text});runSearch(q)}
   else ask(text,img);
   syncNav();updVoice();renderCbar()}
 
@@ -783,7 +850,7 @@ async function runBuild(m,contents,sys,base){
       if(e.status===429)msg='Limit/quota khatam ho gayi (retry aur lighter model bhi try kiya). Thodi der baad ya kal try karo, ya lambi lecture ke liye Transcript paste use karo. ('+msg0.slice(0,140)+')';
       m.err={msg,hint}}
   }finally{
-    m.loading=false;S.loadMsg=null;S.note='';clearTimeout(m._p);m._p=0;m._b=null;setBusy(false);paintMsg(m);scheduleSave()}}
+    m.loading=false;S.loadMsg=null;S.note='';clearTimeout(m._p);m._p=0;m._b=null;setBusy(false);paintMsg(m);scheduleSave();announce(m.err?'Error: '+m.err.msg.slice(0,140):'Notes taiyaar: '+(hb.title||'handbook')+(hb.partial?'. Notes adhure hain.':''))}}
 function continueBuild(m){
   const hb=m.hb;if(S.busy||!hb.md)return;
   const ask='The handbook above stopped before it was finished. Continue EXACTLY from where it stopped: do not repeat any earlier text, do not restart the title, keep the same structure and style. If the last line was cut off mid-sentence, continue that sentence directly. Complete every remaining section, including Quick Revision Summary, Important Terms and Practice Questions.';
@@ -803,20 +870,9 @@ async function translateNote(m){
   const nb={id:uid(),url:hb.url,vid:hb.vid,lang:to,title:'',md:'',created:Date.now(),chat:[],src:parts};
   const nm=pushMsg({t:'notes',hb:nb,loading:true,t0:Date.now()});
   await runBuild(nm,[{role:'user',parts}],'You are a precise translator of study notes.\n\n'+FMT)}
-function openPdf(hb){pushMsg({t:'user',text:'PDF banao'});pushMsg({t:'pdf',hb});themeFonts(S.theme)}
-function buildStandaloneHtml(hb){
-  const fontUrl=THEME_FONT_URL[S.theme]||'https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap';
-  const title=esc(hb.title||'Notemap Notes');
-  return `<!DOCTYPE html><html lang="${hb.lang==='Hindi'?'hi':'en'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><link rel="stylesheet" href="${fontUrl}"><style>body{margin:0;padding:24px;background:#fff;color:#18181b;font:15px/1.6 Inter,'Noto Sans Devanagari',system-ui,sans-serif}.paper{max-width:780px;margin:0 auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #d4d4d8;padding:6px 9px;text-align:left}blockquote{margin:12px 0;padding:8px 14px;background:#f5f3ff;border-left:4px solid #6d28d9}@media print{@page{size:A4;margin:14mm}}</style></head><body><article class="paper doc md th-${S.theme}">${md2html(hb.md)}</article></body></html>`}
-function downloadHtmlFallback(hb){
-  const blob=new Blob([buildStandaloneHtml(hb)],{type:'text/html;charset=utf-8'});
-  const name=(hb.title||'Notemap-Notes').replace(/[\\/:*?"<>|]/g,'').slice(0,70)+'.html';
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  toast('HTML file download ho gayi — browser me kholkar Print/PDF save kar sakte ho')}
+function openPdf(hb){pushMsg({t:'user',text:'PDF banao'});pushMsg({t:'pdf',hb});allThemeFonts()}
 async function downloadPdf(hb,btn){
   if(!hb||!hb.md)return toast('Notes abhi ready nahi hain');
-  if(/\bwv\b/i.test(navigator.userAgent)&&!window.AndroidBridge){toast('WebView me print support nahi hai — HTML file download ho rahi hai');return downloadHtmlFallback(hb)}
   const label=btn.textContent;btn.disabled=true;btn.textContent='PDF taiyaar ho raha hai…';
   const done=()=>{btn.disabled=false;btn.textContent=label};
   const pa=$('#printArea');pa.className='doc md th-'+S.theme;pa.innerHTML=md2html(hb.md);
@@ -824,21 +880,20 @@ async function downloadPdf(hb,btn){
   window.onafterprint=()=>{document.title=t;done()};
   await Promise.race([themeFonts(S.theme),new Promise(r=>setTimeout(r,1200))]);
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-  try{window.print()}catch{downloadHtmlFallback(hb)}
+  window.print();
   setTimeout(()=>{document.title=t;done()},3000)}
 
 async function ask(text,img){
   const hb=activeHb();
   pushMsg({t:'user',text,img});
   const bm=pushMsg({t:'text',text:'',loading:true});
-  S.loadMsg=bm;S.note='';
   const parts=[...(img?[{inlineData:{mimeType:'image/jpeg',data:img.split(',')[1]}}]:[]),{text:text||'Is image ko dekho aur madad karo.'}];
   let contents;
   if(hb){
     const hist=(hb.chat||[]).filter(x=>x.text).map(x=>({role:x.role,parts:[{text:x.text}]}));
     contents=[{role:'user',parts:[{text:'STUDY HANDBOOK:\n\n'+hb.md}]},{role:'model',parts:[{text:'Samajh gaya. Pucho.'}]},...hist,{role:'user',parts}];
   }else contents=[{role:'user',parts}];
-  setBusy(true);
+  setBusy(true);S.loadMsg=bm;S.note='';
   try{
     const full=await gemini(contents,CHAT_SYS(hb?hb.lang:S.lang),t=>{bm.text=t;schedulePaint(bm)});
     bm.text=full;
@@ -846,15 +901,32 @@ async function ask(text,img){
   }catch(e){
     if(e.name==='AbortError'){if(!bm.text){bm.text='Rok diya gaya.';bm.err=1}}
     else{bm.text=e.message||'Kuch galat hua';bm.err=1}
-  }finally{bm.loading=false;S.loadMsg=null;S.note='';clearTimeout(bm._p);bm._p=0;setBusy(false);paintMsg(bm);scheduleSave()}}
+  }finally{bm.loading=false;S.loadMsg=null;S.note='';clearTimeout(bm._p);bm._p=0;setBusy(false);paintMsg(bm);scheduleSave();announce(bm.err?'Error: '+plainTxt(bm.text).slice(0,140):'Jawab: '+plainTxt(bm.text).slice(0,300))}}
+
+async function runSearch(q){
+  const m=pushMsg({t:'search',q,items:[],loading:true});
+  let stopped=false;
+  const stopP=new Promise(r=>{S.stopFn=()=>{stopped=true;r()}});
+  setBusy(true);
+  const work=async()=>{
+    let res;
+    if(S.ykey){try{res=await searchYT(q)}catch(e){if(!S.key)throw e;m.note='YouTube API se search nahi hua ('+String(e.message).slice(0,90)+'). Gemini search use hua.'}}
+    if(!res){for(let a=0;;a++){try{res=await searchGemini(q);break}catch(e){if(a>=2||![429,503].includes(e.status))throw e;m.note='Server busy ('+e.status+'). '+(4*(a+1))+'s me dobara try ho raha hai…';paintMsg(m);await new Promise(r=>setTimeout(r,4000*(a+1)));m.note=''}}}
+    return res};
+  try{
+    const res=await Promise.race([work(),stopP.then(()=>null)]);
+    if(stopped)m.err='Search rok diya gaya.';
+    else{m.items=res||[];if(!m.items.length)m.err='Koi video nahi mila. Doosra keyword try karo.'}
+  }catch(e){if(!stopped)m.err=e.message||'Search fail ho gaya'}
+  finally{m.loading=false;S.stopFn=null;setBusy(false);paintMsg(m);scheduleSave();announce(m.err?m.err:(m.items.length+' videos mile'))}}
 
 async function newChat(){
   if(!await confirmLeave())return;
-  S.thread=[];S.mid=0;$('#chatlog').innerHTML='';S.img=null;
+  S.thread=[];S.mid=0;$('#chatlog').innerHTML='';S.searchMode=false;S.img=null;
   syncEmpty();renderCbar();updVoice();show('home');scrollTo(0,0);saveThread()}
 async function loadHandbook(hb){
   if(!await confirmLeave())return;
-  closeUI();S.thread=[];S.mid=0;$('#chatlog').innerHTML='';S.img=null;
+  closeUI();S.thread=[];S.mid=0;$('#chatlog').innerHTML='';S.searchMode=false;S.img=null;
   pushMsg({t:'user',text:hb.url||'Transcript se notes'},true);
   const nm=pushMsg({t:'notes',hb,saved:true},true);
   (hb.chat||[]).forEach(c=>pushMsg(c.role==='user'?{t:'user',text:c.text}:{t:'text',text:c.text},true));
@@ -873,6 +945,7 @@ function packThread(){
   for(const m of S.thread){
     if(m.t==='user')out.push({t:'user',text:(m.text||'').slice(0,2000)});
     else if(m.t==='text')out.push({t:'text',text:m.text||'',err:m.err?1:0,cut:m.loading?1:0});
+    else if(m.t==='search')out.push({t:'search',q:m.q,items:m.items||[],err:m.err||'',note:m.note||'',cut:m.loading?1:0});
     else if(m.t==='notes'){
       const hb=m.hb;
       if(!m.loading&&!m.err&&S.hist.some(h=>h.id===hb.id))out.push({t:'notes',hid:hb.id,saved:m.saved?1:0});
@@ -895,6 +968,7 @@ function restoreThread(){
   for(const d of data){
     if(d.t==='user')pushMsg({t:'user',text:d.text},true);
     else if(d.t==='text')pushMsg({t:'text',text:d.text||(d.cut?'Jawab beech me ruk gaya. Dobara pucho.':''),err:(d.err||d.cut)?1:0},true);
+    else if(d.t==='search')pushMsg({t:'search',q:d.q,items:d.items||[],err:d.err||(d.cut?'Search beech me ruk gaya. Dobara try karo.':''),note:d.note},true);
     else if(d.t==='notes'){
       const hb=d.hb||S.hist.find(h=>h.id===d.hid);if(!hb)continue;
       const m={t:'notes',hb,saved:!!d.saved};
@@ -904,29 +978,50 @@ function restoreThread(){
     else if(d.t==='pdf'){const hb=d.hb||S.hist.find(h=>h.id===d.hid);if(hb)pushMsg({t:'pdf',hb},true)}}
   requestAnimationFrame(()=>scrollTo(0,document.documentElement.scrollHeight))}
 
-/* ---------- Android back button ---------- */
+/* ---------- Android back button: close the top layer instead of leaving the site ---------- */
 const NAVG={installed:false,exitAt:0};
 function backClose(){
-  if($('#confM').classList.contains('show')){closeConfirm(false);return 1}
+  if($('#cfM').classList.contains('show')){cfClose(false);return 1}
   if($('#setM').classList.contains('show')){$('#setM').classList.remove('show');return 1}
   if($('#trM').classList.contains('show')){$('#trM').classList.remove('show');return 1}
   if($('#pop').classList.contains('show')||document.body.classList.contains('drawer')){closeUI();return 1}
   if(S.nav!=='home'){show('home');return 1}
+  if(S.searchMode){setSearchMode(false);return 1}
   return 0}
 function installBackGuard(){if(NAVG.installed)return;NAVG.installed=true;try{history.pushState({nmguard:1},'')}catch{}}
 addEventListener('popstate',()=>{
   if(!NAVG.installed)return;
   if(backClose()){history.pushState({nmguard:1},'');return}
   const now=Date.now();
-  if(now-NAVG.exitAt<2200){NAVG.installed=false;history.back();return}
+  if(now-NAVG.exitAt<2200){NAVG.installed=false;history.back();return}   // second press within 2 s: really leave
   NAVG.exitAt=now;history.pushState({nmguard:1},'');
   toast(S.busy?'Kaam chal raha hai. Bahar jaane ke liye dobara back dabao.':'Bahar jaane ke liye dobara back dabao')});
 ['pointerdown','keydown'].forEach(ev=>addEventListener(ev,installBackGuard,{once:true,passive:true,capture:true}));
+
+/* ---------- dialogs: focus handling for TalkBack / keyboard ---------- */
+let _lastFocus=null,_ovl=false;
+function overlayEl(){const m=[...document.querySelectorAll('.modal.show')].pop();if(m)return m.querySelector('.sheet');return document.body.classList.contains('drawer')?$('#drawer'):null}
+function syncOverlay(){
+  const el=overlayEl(),on=!!el;
+  ['topbar','shell','bnav','composer','cbar'].forEach(id=>{const e=document.getElementById(id);if(e)on?e.setAttribute('inert',''):e.removeAttribute('inert')});
+  $('#tbMenu').setAttribute('aria-expanded',document.body.classList.contains('drawer')?'true':'false');
+  $('#plus').setAttribute('aria-expanded',$('#pop').classList.contains('show')?'true':'false');
+  if(on&&!_ovl){_lastFocus=document.activeElement;el.setAttribute('tabindex','-1');el.focus({preventScroll:true})}
+  if(!on&&_ovl&&_lastFocus&&document.contains(_lastFocus)&&!_lastFocus.closest('[hidden]'))try{_lastFocus.focus({preventScroll:true})}catch{}
+  _ovl=on}
+new MutationObserver(syncOverlay).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class']});
+addEventListener('keydown',e=>{if(e.key==='Escape')backClose()});
 
 /* ---------- events ---------- */
 $('#chatlog').onclick=e=>{
   const b=e.target.closest('[data-act]');if(!b)return;
   const act=b.dataset.act,el=b.closest('.msg'),m=el&&S.thread.find(x=>x.id===+el.id.slice(1));
+  if(act==='vcopy'){const r=b.closest('.res');return copyText('https://www.youtube.com/watch?v='+r.dataset.vid)}
+  if(act==='vnotes'){
+    const r=b.closest('.res'),v=m&&m.items.find(x=>x.id===r.dataset.vid);if(!v)return;
+    if(S.busy)return toast('Ek kaam chal raha hai. Rokne ke liye ■ dabao.');
+    if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');
+    pushMsg({t:'user',text:'Notes banao: '+v.title});return startNotes({vid:v.id})}
   if(!m)return;
   if(act==='copynotes')return copyText(m.hb.md,'Notes copy ho gaye');
   if(act==='copylink')return copyText(m.hb.url);
@@ -934,23 +1029,18 @@ $('#chatlog').onclick=e=>{
   if(act==='pdf')return openPdf(m.hb);
   if(act==='pth'){S.theme=b.dataset.th;store.set('nm_theme',S.theme);themeFonts(S.theme);return paintMsg(m)}
   if(act==='dl')return downloadPdf(m.hb,b);
-  if(act==='dlhtml')return downloadHtmlFallback(m.hb);
+  if(act==='exp')return exportNotes(m.hb);
   if(act==='retry')return retryBuild(m);
   if(act==='continue')return continueBuild(m);
   if(act==='key')return openSettings();
   if(act==='trtext')return openTr()};
 $('#cbar').onclick=e=>{
   const c=e.target.closest('[data-c]');
-  if(c){if(c.dataset.c==='noimg'){S.img=null;renderCbar();updVoice()}return}
+  if(c){if(c.dataset.c==='nosearch')setSearchMode(false);if(c.dataset.c==='noimg'){S.img=null;renderCbar();updVoice()}return}
   const p=e.target.closest('[data-p]');if(p){if(S.busy)return;if(!S.key)return openSettings('Pehle apni Gemini API key daalo.');ask(p.dataset.p)}};
 $('#setM').onclick=e=>{if(e.target.id==='setM')e.currentTarget.classList.remove('show')};
-$('#setX').onclick=()=>$('#setM').classList.remove('show');
-$('#setForm').addEventListener('submit',e=>{e.preventDefault();S.key=$('#key').value.trim();S.model=$('#model').value.trim()||'gemini-flash-latest';store.set('nm_key',S.key);store.set('nm_model',S.model);$('#setM').classList.remove('show');renderHome();toast('Save ho gaya')});
-$('#wipe').onclick=async()=>{if(await askConfirm('Key, saare handbooks aur chats hata doon?','Hatao')){['nm_key','nm_model','nm_lang','nm_hist','nm_ykey','nm_theme','nm_ui','nm_thread','nm_draft'].forEach(k=>localStorage.removeItem(k));S.key='';S.hist=[];S.thread=[];$('#chatlog').innerHTML='';$('#setM').classList.remove('show');syncEmpty();renderHome();show('home')}};
-$('#confNo').onclick=()=>closeConfirm(false);
-$('#confYes').onclick=()=>closeConfirm(true);
-$('#confM').onclick=e=>{if(e.target.id==='confM')closeConfirm(false)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')backClose()});
+$('#saveSet').onclick=()=>{S.key=$('#key').value.trim();S.model=$('#model').value.trim()||'gemini-flash-latest';store.set('nm_key',S.key);store.set('nm_model',S.model);S.ykey=$('#ykey').value.trim();store.set('nm_ykey',S.ykey);$('#setM').classList.remove('show');renderHome();toast('Save ho gaya')};
+$('#wipe').onclick=async()=>{if(await askConfirm('Key, saare handbooks aur chats hata doon?','Hata do')){['nm_key','nm_model','nm_lang','nm_hist','nm_ykey','nm_theme','nm_ui','nm_thread','nm_draft'].forEach(k=>localStorage.removeItem(k));S.key='';S.ykey='';S.hist=[];S.thread=[];$('#chatlog').innerHTML='';$('#setM').classList.remove('show');syncEmpty();renderHome();show('home')}};
 $$('.langSeg').forEach(el=>el.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lang=b.dataset.l;store.set('nm_lang',S.lang);renderHome()});
 $('#cform').addEventListener('submit',e=>{e.preventDefault();submitComposer()});
 $('#link').addEventListener('input',()=>{updVoice();if(S.priv)return;try{const v=$('#link').value;v?localStorage.setItem(DKEY,JSON.stringify(v)):localStorage.removeItem(DKEY)}catch{}});
@@ -958,7 +1048,9 @@ $('#link').addEventListener('focus',()=>document.body.classList.add('kb'));
 $('#link').addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==$('#link'))document.body.classList.remove('kb')},220));
 $('#recent').onclick=recClick;$('#dRecent').onclick=recClick;
 $$('[data-i]').forEach(el=>el.innerHTML=ICON[el.dataset.i]);
-$('#bnav').onclick=e=>{const b=e.target.closest('.nb');if(b)show(b.dataset.n)};
+$('#bnav').onclick=e=>{const b=e.target.closest('.nb');if(!b)return;
+  if(b.dataset.n==='search'){show('home');setSearchMode(true);return}
+  show(b.dataset.n)};
 $('#tbMenu').onclick=()=>{renderLists();document.body.classList.add('drawer')};
 $('#dback').onclick=closeUI;
 $('#uiSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.ui=b.dataset.u;store.set('nm_ui',S.ui);applyUI()};
@@ -971,30 +1063,37 @@ $('#ghost').onclick=()=>{S.priv=!S.priv;if(S.priv){try{localStorage.removeItem(T
 $('#plus').onclick=()=>{const p=$('#pop'),on=!p.classList.contains('show');p.classList.toggle('show',on);$('#popBack').hidden=!on};
 $('#popBack').onclick=closeUI;
 $('#piImg').onclick=()=>{closeUI();$('#file').click()};
-$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{S.img=await fileToJpeg(f);renderCbar();updVoice();$('#link').focus()}catch{toast('Image read nahi hui (WebView me file picker permission check karo)')}};
+$('#file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{S.img=await fileToJpeg(f);renderCbar();updVoice();$('#link').focus()}catch{toast('Image read nahi hui')}};
 $('#piPaste').onclick=async()=>{closeUI();try{const t=(await navigator.clipboard.readText()).trim();if(t){$('#link').value=t;updVoice();$('#link').focus()}}catch{toast('Clipboard allow karo ya link manually paste karo')}};
 $('#piTr').onclick=openTr;
+$('#piLong').onclick=()=>{S.longOnly=!S.longOnly;$('#longTg').classList.toggle('on',S.longOnly);toast(S.longOnly?'Search: sirf lambi lectures':'Search: sab videos')};
 $('#piLib').onclick=()=>show('library');
 $('#piSet').onclick=()=>{closeUI();openSettings()};
 $('#mic').onclick=()=>listen(false);
 $('#vbtn').onclick=()=>{if(S.busy)return stopAll();if($('#link').value.trim()||S.img)submitComposer();else listen(true)};
+$('#cfYes').onclick=()=>cfClose(true);$('#cfNo').onclick=()=>cfClose(false);$('#cfM').onclick=e=>{if(e.target.id==='cfM')cfClose(false)};
 $('#trClose').onclick=()=>$('#trM').classList.remove('show');
-$('#trX').onclick=()=>$('#trM').classList.remove('show');
 $('#trM').onclick=e=>{if(e.target.id==='trM')e.currentTarget.classList.remove('show')};
 $('#trGo').onclick=()=>{const t=$('#tr').value.trim();if(t.length<200)return toast('Transcript bahut chhota hai, poora paste karo');if(!S.key){$('#trM').classList.remove('show');return openSettings('Pehle apni Gemini API key daalo.')}if(S.busy)return toast('Ek kaam chal raha hai.');$('#trM').classList.remove('show');$('#tr').value='';show('home');pushMsg({t:'user',text:t});startNotes({transcript:t})};
 $('#thGrid').onclick=e=>{const b=e.target.closest('[data-th]');if(!b)return;S.theme=b.dataset.th;store.set('nm_theme',S.theme);themeFonts(S.theme);renderThemeGrid();toast('Theme: '+THEMES.find(t=>t.id===S.theme).name)};
 $('#gcLink').onclick=()=>$('#link').focus();
+$('#gcSearch').onclick=()=>setSearchMode(true);
 $('#gcTr').onclick=openTr;
 
-applyUI();$('#link').value=store.get(DKEY,'')||'';updVoice();renderHome();syncEmpty();renderCbar();show('home');restoreThread();
-/* handle incoming shared YouTube links via PWA share_target */
-try{
-  const sp=new URLSearchParams(location.search);
-  const shared=[sp.get('url'),sp.get('text'),sp.get('title')].filter(Boolean).join(' ');
-  const m=shared.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/\S+/i);
-  if(m){const vid=parseYT(m[0]);if(vid){$('#link').value='https://www.youtube.com/watch?v='+vid;updVoice();history.replaceState(null,'',location.pathname)}}
-}catch{}
+function syncBars(){const r=document.documentElement.style,n=$('#bnav'),c=$('#composer');if(n&&n.offsetHeight)r.setProperty('--nav-h',n.offsetHeight+'px');if(c&&c.offsetHeight)r.setProperty('--cmp-h',c.offsetHeight+'px')}
+if(window.ResizeObserver){const ro=new ResizeObserver(syncBars);ro.observe($('#bnav'));ro.observe($('#composer'))}
+addEventListener('resize',syncBars);
+applyUI();$('#link').value=store.get(DKEY,'')||'';updVoice();renderHome();syncEmpty();renderCbar();show('home');restoreThread();syncBars();themeFonts(S.theme);
 if(!S.key)setTimeout(()=>openSettings(),400);
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+(function launchParams(){   // "Share to Notemap" from the YouTube app, and the Search shortcut
+  const q=new URLSearchParams(location.search);if(![...q.keys()].length)return;
+  const shared=[q.get('url'),q.get('text'),q.get('title')].filter(Boolean).join(' ');
+  const tok=(shared.match(/(?:https?:\/\/)?(?:www\.|m\.)?(?:youtube\.com|youtu\.be)\/\S+/i)||[])[0];
+  try{history.replaceState(null,'',location.pathname)}catch{}
+  if(tok&&parseYT(tok)){$('#link').value=tok;updVoice();if(S.key)setTimeout(submitComposer,300)}
+  else if(q.get('search'))setSearchMode(true)})();
+
 </script>
 </body>
 </html>
